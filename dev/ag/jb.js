@@ -35,30 +35,6 @@ function showRetry() {
   if (retryShown) return;
   retryShown = true;
   showNotice("exploit failed - please retry (reopen browser)");
-
-  /* توزيع الذاكرة بيختلف من جهاز لآخر. السلسلة عندها 5 أوضاع (mem1..mem5)
-     كل واحد بيغيّر شكل الـ heap، فالفشل في وضع لا يعني الفشل في الباقي.
-     جرّبهم بالتسلسل تلقائياً قبل ما نقول للمستخدم يبدأ من جديد. */
-  try {
-    var current = parseInt(params.get("mem") || "0", 10) || 0;
-    var key = "masry_ag_mem_cycle";
-    var cycle = parseInt(sessionStorage.getItem(key) || "0", 10) || 0;
-    if (current >= 0 && current < 5 && cycle < 5) {
-      var next = current + 1;
-      sessionStorage.setItem(key, String(cycle + 1));
-      var status = document.getElementById("state") || document.getElementById("agMsg");
-      if (status) {
-        status.textContent =
-          "الفشل في إعداد الذاكرة " + current +
-          " — جارٍ تجربة الإعداد " + next + " تلقائياً…";
-      }
-      clearInterval(watchdog);
-      setTimeout(function () {
-        location.replace("./index.html?mem=" + next);
-      }, 1500);
-      return;
-    }
-  } catch (e) {}
 }
 
 const WATCHDOG_MS = 45000;

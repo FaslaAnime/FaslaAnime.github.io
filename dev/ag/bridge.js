@@ -20,9 +20,6 @@
 
   /* The landing page hands off inside this folder. The chain's own referrer
      guard requires that step before it will arm. */
-  if (!(isRun && FROM_LANDING)) {
-    try { sessionStorage.removeItem("masry_ag_mem_cycle"); } catch (e) {}
-  }
   if (!isRun) {
     var msg = document.getElementById("agMsg");
     if (msg) msg.textContent = "جارٍ تشغيل السلسلة…";
