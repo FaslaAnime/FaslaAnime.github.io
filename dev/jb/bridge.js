@@ -49,6 +49,9 @@
   // Every chain finishes by calling setState with a known Arabic sentence.
   // The notice is fired from here once, so all chains report the same way.
   var lastNotice = "";
+  // Set only when the chain itself says the payload is in. The promise of a
+  // chain can resolve after an early "return", so it proves nothing alone.
+  var chainDone = false;
   function notify(kind, title, text) {
     if (typeof window.masryToast !== "function") return;
     if (kind + title === lastNotice) return;
@@ -88,10 +91,12 @@
     if (sink) sink.append(String(message) + "\n");
   };
   window.jailbreakSuccess = function () {
+    chainDone = true;
     setState("تم تفعيل HEN. أغلق المتصفح وأعد فتحه");
     document.body.classList.add("done");
   };
   window.__ps4jbProgressComplete = function (ok) {
+    chainDone = true;
     if (ok === false) {
       setState("فشل التهكير، أعد تشغيل الجهاز");
       document.body.classList.add("fail");
@@ -127,11 +132,15 @@
 
   if (chain === "psfree") {
     // bundle.js is loaded before this script and only defines the entry point.
+    // doJailBreak() returns early at every failed stage, and a plain return
+    // reads as success. Only jailbreakSuccess() may mark the run as done.
     if (typeof doJailBreak === "function") {
       setState("جارٍ تشغيل السلسلة… لو ظهرت رسالة عدم الاستجابة اختار متابعة وانتظر");
       Promise.resolve(doJailBreak()).then(function () {
-        setState("انتهت السلسلة. أغلق المتصفح وأعد فتحه");
-        document.body.classList.add("done");
+        if (chainDone) return;
+        appendText("log", "السلسلة وقفت قبل حقن GoldHEN. شوف آخر سطر في السجل.\n");
+        setState("فشل التهكير، أعد تشغيل الجهاز");
+        document.body.classList.add("fail");
       }).catch(function (error) {
         setState("فشل التهكير، أعد تشغيل الجهاز");
         appendText("console", (error && error.message ? error.message : String(error)) + "\n");

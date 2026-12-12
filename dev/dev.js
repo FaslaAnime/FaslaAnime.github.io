@@ -12,8 +12,8 @@
     { fw: "4.50", label: "4.50 – 5.07", chain: "bpf", chainName: "BPF Double Free", min: 450, max: 507 },
     { fw: "6.00", label: "6.00 – 6.69", chain: "cssfontface", chainName: "CSSFontFace + Lapse", min: 600, max: 669 },
     { fw: "6.70", label: "6.70 – 6.72", chain: "badhoist", chainName: "BadHoist", min: 670, max: 672 },
-    { fw: "7.00", label: "7.00 – 11.02", chain: "cssfontface", chainName: "CSSFontFace + Lapse", min: 700, max: 1102 },
-    { fw: "9.00", label: "9.00 – 9.60", chain: "psfree", chainName: "PSFree + Lapse", only: [900, 960] },
+    { fw: "9.00", label: "9.00 – 9.60", chain: "psfree", chainName: "PSFree + Lapse", only: [900, 903, 904, 950, 951, 960] },
+    { fw: "7.00", label: "7.00 – 8.52", chain: "cssfontface", chainName: "CSSFontFace + Lapse", min: 700, max: 852 },
     { fw: "11.50", label: "11.50 – 12.02", chain: "slopkit", chainName: "Slopkit Lapse", min: 1150, max: 1202 },
     { fw: "12.50", label: "12.50 – 13.00", chain: "slopkit", chainName: "Slopkit Netctrl", min: 1250, max: 1300 },
     { fw: "13.02", label: "13.02 – 13.52", chain: "relapse", chainName: "Slopkit Relapse", only: [1302, 1304, 1350, 1352] },
@@ -28,34 +28,51 @@
   var button = document.getElementById("startBtn");
   var logEl = document.getElementById("log");
 
+  function optionFor(number) {
+    for (var i = 0; i < OPTIONS.length; i++) {
+      var candidate = OPTIONS[i];
+      if (candidate.only) {
+        if (candidate.only.indexOf(number) !== -1) return candidate;
+      } else if (number >= candidate.min && number <= candidate.max) {
+        return candidate;
+      }
+    }
+    return null;
+  }
+
+  function keyFor(major, minor) {
+    return major + "." + (minor < 10 ? "0" + minor : String(minor));
+  }
+
   function detect() {
     var ua = navigator.userAgent || "";
     var isPs4 = /PlayStation\s+4/i.test(ua);
     var match = /PlayStation\s+4[\/ ](\d+)\.([0-9a-fA-F]+)/.exec(ua);
     var key = null;
     var number = null;
+    var option = null;
 
     if (match) {
-      var hex = match[2].toLowerCase();
-      if (hex.length < 2) hex = "0" + hex;
-      var minor = parseInt(hex, 16);
-      // The console reports the minor in hex, so 13.34 reads as 13.52.
-      key = match[1] + "." + (minor < 10 ? "0" + minor : String(minor));
-      number = parseInt(match[1], 10) * 100 + minor;
-    }
-
-    var option = null;
-    if (number !== null) {
-      for (var i = 0; i < OPTIONS.length; i++) {
-        var candidate = OPTIONS[i];
-        if (candidate.only) {
-          if (candidate.only.indexOf(number) !== -1) option = candidate;
-        } else if (number >= candidate.min && number <= candidate.max) {
-          option = candidate;
+      var major = match[1];
+      // Most consoles send the minor in decimal (9.03, 13.52). A few report it
+      // in hex (13.34 for 13.52), so try decimal first and hex second.
+      var readings = [parseInt(match[2], 10), parseInt(match[2], 16)];
+      for (var r = 0; r < readings.length && !option; r++) {
+        var minor = readings[r];
+        if (isNaN(minor)) continue;
+        var found = optionFor(parseInt(major, 10) * 100 + minor);
+        if (found) {
+          option = found;
+          key = keyFor(major, minor);
+          number = parseInt(major, 10) * 100 + minor;
         }
-        if (option) break;
+      }
+      if (!key) {
+        key = keyFor(major, readings[0]);
+        number = parseInt(major, 10) * 100 + readings[0];
       }
     }
+
     return { isPs4: isPs4, key: key, number: number, option: option };
   }
 
