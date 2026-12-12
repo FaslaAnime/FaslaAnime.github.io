@@ -10,15 +10,18 @@
   --ink: #ece7df;
   --muted: #a29a8e;
   --accent: #c8a45c;
-  --body: 18px;
-  --small: 15px;
-  --lead: 20px;
-  --head: 26px;
-  --display: 38px;
+  /* Fluid on purpose: the PS4 browser opens at 1280 or 1920 wide, so fixed
+     sizes either look tiny on a TV or push the page past the screen. */
+  --body: clamp(17px, 1.4vw, 20px);
+  --small: clamp(14px, 1.2vw, 17px);
+  --lead: clamp(18px, 1.6vw, 22px);
+  --head: clamp(22px, 1.9vw, 28px);
+  --display: clamp(30px, 3vw, 42px);
   --font: Tahoma, "Segoe UI", Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
 
 body {
   margin: 0;
@@ -40,7 +43,7 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 }
 
 .column, .top, .foot {
-  width: min(1080px, calc(100% - 64px));
+  width: min(1080px, calc(100% - 40px));
   margin-inline: auto;
 }
 
@@ -85,7 +88,7 @@ h1 { font-size: var(--display); font-weight: 600; line-height: 1.25; }
 
 .log {
   margin-top: 22px;
-  max-width: 460px;
+  max-width: 100%;
   padding: 12px 14px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -144,15 +147,8 @@ h1 { font-size: var(--display); font-weight: 600; line-height: 1.25; }
 .foot p + p { margin-top: 6px; }
 .foot a { color: var(--accent); text-decoration: none; }
 
-/* TV: bigger type, same flat surface. */
+/* TV: a little more room, same flat surface. */
 @media (min-width: 1000px) {
-  :root {
-    --small: 18px;
-    --body: 21px;
-    --lead: 23px;
-    --head: 30px;
-    --display: 46px;
-  }
   .btn { padding: 14px 28px; }
   .row { min-height: 48px; }
 }

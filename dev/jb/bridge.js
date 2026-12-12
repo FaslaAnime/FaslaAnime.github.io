@@ -88,7 +88,11 @@
   };
   window.log = function (message) {
     var sink = document.getElementById("log") || document.getElementById("console");
-    if (sink) sink.append(String(message) + "\n");
+    if (!sink) return;
+    // Keep the first chain line on its own line, away from the placeholder text.
+    var body = sink.textContent || "";
+    var lead = body && body.slice(-1) !== "\n" ? "\n" : "";
+    sink.append(lead + String(message) + "\n");
   };
   window.jailbreakSuccess = function () {
     chainDone = true;

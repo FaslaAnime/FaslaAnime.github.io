@@ -9,12 +9,15 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* The PS4 browser draws on a TV at 1280 or 1920 wide. Fluid sizes keep the
+   page inside the screen at both, so nothing is cut off or needs a side scroll. */
+html, body { max-width: 100%; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--arabic);
-  font-size: 16px;
+  font-size: clamp(16px, 1.5vw, 20px);
   line-height: 1.55;
 }
 a { color: inherit; }
@@ -23,42 +26,52 @@ h1, p { margin: 0; }
 /* Sized for the PS4 browser on a TV: a wide, centred column instead of a
    narrow mobile-width strip with half the screen left empty. */
 .column, .top {
-  width: min(1180px, calc(100% - 96px));
+  width: min(1120px, calc(100% - 40px));
   margin-inline: auto;
 }
-.column { background: var(--surface); padding: 40px 40px 24px; border-radius: var(--radius); }
-.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 56px; padding-bottom: 24px; }
+.column { background: var(--surface); padding: clamp(20px, 2.4vw, 40px); border-radius: var(--radius); }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: clamp(20px, 2.4vw, 48px); padding-bottom: 20px; }
 .brand { font-size: 14px; font-weight: 600; text-decoration: none; }
 .brand .latin { color: var(--muted); }
 .toplink { font-size: 14px; color: var(--muted); text-decoration: none; }
 .toplink:hover { color: var(--accent); }
-h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-.lead { margin-top: 12px; font-size: 18px; max-width: 60ch; }
-.warn { margin-top: 12px; color: var(--muted); font-size: 16px; border-inline-start: 2px solid var(--accent); padding-inline-start: 12px; max-width: 60ch; }
+h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.lead { margin-top: 12px; font-size: clamp(16px, 1.7vw, 20px); max-width: 60ch; }
+.warn { margin-top: 12px; color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); border-inline-start: 2px solid var(--accent); padding-inline-start: 12px; max-width: 60ch; }
 /* prominent, eye-comfortable contact line — large text, warm contrast, no motion */
 .jb-contact {
-  margin-top: 18px;
-  font-size: 22px;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.8vw, 21px);
   font-weight: 600;
   line-height: 1.6;
   color: var(--ink);
   background: #241d12;
   border-inline-start: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: 14px 18px;
+  padding: 12px 16px;
   max-width: 60ch;
 }
 .jb-contact a {
   color: #f0c877;
-  font-size: 26px;
+  font-size: 1.15em;
   font-weight: 700;
   text-decoration: underline;
 }
-.readout { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; font-size: 16px; }
-.readout div { display: flex; gap: 8px; }
+/* One row per value: label on one side, value on the other. Long Latin values
+   such as payload.bin then wrap inside their row instead of pushing the page. */
+.readout { margin-top: 20px; font-size: clamp(15px, 1.5vw, 18px); border-top: 1px solid #2a2621; }
+.readout div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #2a2621;
+}
 .readout span { color: var(--muted); }
-.readout b { font-weight: 500; text-align: left; }
-.state { margin-top: 24px; font-size: 18px; font-weight: 600; color: var(--accent); }
+.readout b { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
+.state { margin-top: 20px; font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
 .console {
   /* taste-skill-ignore: literal log output, verbatim from the exploit chain */
   margin-top: 12px;
@@ -67,9 +80,16 @@ h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.
   padding: 14px;
   min-height: 160px;
   max-height: 50vh;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   white-space: pre-wrap;
-  font: 13px/1.5 Consolas, monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  /* The chain writes Latin log lines; left alignment keeps them readable in
+     an RTL page. */
+  direction: ltr;
+  text-align: left;
+  font: clamp(11px, 1.1vw, 14px)/1.5 Consolas, monospace;
   color: var(--ink);
 }
 .ram { margin-top: 10px; color: var(--ink); font-size: 16px; }
@@ -91,18 +111,8 @@ h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.
 .action:hover { background: #d9b46a; }
 body.done .state { color: #9fd08a; }
 @media (max-width: 520px) { .column, .top { width: calc(100% - 32px); } .column { padding: 24px 20px; } .top { padding-top: 32px; } h1 { font-size: 32px; } }
-/* PS4 / TV: larger type and controls, readable from across the room. */
+/* TV: a little larger, but never wider than the screen. */
 @media (min-width: 1000px) {
-  body { font-size: 22px; }
-  .column { padding: 48px 56px 32px; }
-  .top { padding-top: 64px; }
-  h1 { font-size: 52px; }
-  .lead { font-size: 26px; max-width: 72ch; }
-  .warn, .notice { font-size: 20px; max-width: 72ch; }
-  .jb-contact { font-size: 26px; max-width: 72ch; }
-  .jb-contact a { font-size: 30px; }
-  .readout { font-size: 22px; }
-  .state { font-size: 24px; }
-  .action { min-height: 56px; padding-inline: 26px; font-size: 20px; }
-  .ram { font-size: 20px; }
+  .action { min-height: 52px; padding-inline: 24px; font-size: 18px; }
+  .notice { max-width: 72ch; }
 }
