@@ -1663,13 +1663,21 @@ async function attempt(ctx, opts) {
       say("  this kernel is already open -- a run has succeeded on this boot.");
       say("  Not firing again; reboot the console for a fresh one.");
 
-      // load payload
+      // A run already succeeded on this boot. Do not fire again -- but the
+      // enabler itself may be gone with the previous page, so load it and only
+      // report success when its thread really starts.
       const payload_path = sessionStorage.getItem("payload_path");
-      const blob = await fetchBytes(payload_path, "p");
-      await loadPayload(payload_path, blob)
-      say("  Payload loaded successfully!");
-      window.jailbreakSuccess();
-      return false;
+      const blob = payload_path ? await fetchBytes(payload_path, "p") : null;
+      const started = blob ? await loadPayload(payload_path, blob) : false;
+      say(started
+        ? "  Payload loaded and started."
+        : "  The kernel is already open, but the payload did not start.");
+      if (started && typeof window.jailbreakSuccess === "function") {
+        window.jailbreakSuccess();
+      }
+      /* The host decides the UI from this object; returning false here made a
+         successful enabler load look like a failed run. */
+      return { payload: started };
     }
   }
 
@@ -2124,7 +2132,9 @@ const want = (ctx.params && ctx.params.get("payload"))
 
   say("done -- jailbroken, rwx open, syscall 11 is a kexec gate"
       + (iface.payload ? ", enabler running" : ""));
+  if (iface.payload && typeof window.jailbreakSuccess === "function") {
     window.jailbreakSuccess();
+  }
   return iface;
 }
 /* An attempt that fell short leaves its handles live, and those are only

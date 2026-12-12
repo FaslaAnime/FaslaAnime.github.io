@@ -571,25 +571,12 @@ function userland() {
 
   window.runPayload = function (path) {
     var isElfldrBin = path.indexOf("elfldr.bin") !== -1;
-    var isElf = !isElfldrBin && (isPayloadElf(path) || path.indexOf("nexHEN") !== -1);
-    var oldPath = path;
-
+    // This host only ships GoldHEN/hen blobs. The upstream ELF/nexHEN branch
+    // relied on loader helpers that do not exist here, so it is refused
+    // instead of throwing a ReferenceError half way into the payload stage.
+    var isElf = !isElfldrBin && typeof isPayloadElf === "function" && isPayloadElf(path);
     if (isElf) {
-      log("Detected ELF/nexHEN payload, checking if elfldr is active...");
-      probeElfLoader().then(function (elfLoaderAvailable) {
-        if (elfLoaderAvailable) {
-          log("elfldr is already listening, loading payload...", "green");
-          Loadpayloadlocal(oldPath, getPayloadName(oldPath), 'jailbreak');
-        } else {
-          log("elfldr not running, booting elfldr.bin first...", "yellow");
-          // Boot elfldr.bin standalone via runPayload, then send target payload
-          window.runPayload('./includes/payloads/Bins/elfldr.bin');
-          setTimeout(function () {
-            log("Sending target payload to port 9021...");
-            Loadpayloadlocal(oldPath, getPayloadName(oldPath), 'jailbreak');
-          }, 3000);
-        }
-      });
+      fail("ELF/nexHEN payloads are not supported by this host: " + path);
       return;
     }
 
@@ -597,44 +584,41 @@ function userland() {
     xhr.open('GET', path);
     xhr.responseType = 'arraybuffer';
     xhr.onreadystatechange = function () {
-      if (xhr.readyState === 4 && xhr.status === 200) {
-        try {
-          var code_addr = new int64(0x26100000, 0x00000009);
-          var mapped_address = p.syscall(477, code_addr, 0x300000, 7, 0x41000, -1, 0); // sys_mmap
-          if (mapped_address != '926100000') {
-            throw new Error('Could not Allocate Buffer!');
-          }
-
-          // Trick for 4 bytes padding
-          var padding = new Uint8Array(4 - (xhr.response.byteLength % 4) % 4);
-          var tmp = new Uint8Array(xhr.response.byteLength + padding.byteLength);
-          tmp.set(new Uint8Array(xhr.response), 0);
-          tmp.set(padding, xhr.response.byteLength);
-
-          var shellcode = new Uint32Array(tmp.buffer);
-          for (var i = 0; i < shellcode.length; i++) {
-            p.write4(code_addr.add32(0x100000 + i * 4), shellcode[i]);
-          }
-          p.fcall(code_addr);
-          p.syscall(73, code_addr, 0x300000); // sys_munmap
-        } catch (e) {
-          throw new Error(e.message);
-        }
-      }/* else {
-        throw new Error('Issue Retreiving Payload! #2');
+      if (xhr.readyState !== 4) return;
+      if (xhr.status !== 200 || !xhr.response || !xhr.response.byteLength) {
+        fail('Could not retrieve the payload (HTTP ' + xhr.status + '): ' + path);
+        return;
       }
-      */
+      try {
+        var code_addr = new int64(0x26100000, 0x00000009);
+        var mapped_address = p.syscall(477, code_addr, 0x300000, 7, 0x41000, -1, 0); // sys_mmap
+        if (mapped_address != '926100000') {
+          throw new Error('Could not Allocate Buffer!');
+        }
+
+        // Trick for 4 bytes padding
+        var padding = new Uint8Array(4 - (xhr.response.byteLength % 4) % 4);
+        var tmp = new Uint8Array(xhr.response.byteLength + padding.byteLength);
+        tmp.set(new Uint8Array(xhr.response), 0);
+        tmp.set(padding, xhr.response.byteLength);
+
+        var shellcode = new Uint32Array(tmp.buffer);
+        for (var i = 0; i < shellcode.length; i++) {
+          p.write4(code_addr.add32(0x100000 + i * 4), shellcode[i]);
+        }
+        p.fcall(code_addr);
+        p.syscall(73, code_addr, 0x300000); // sys_munmap
+        // The payload has actually been copied and started, so this is the
+        // first moment a success notice is honest.
+        allset();
+      } catch (e) {
+        fail('Payload stage failed: ' + e.message);
+      }
     };
     xhr.onerror = function () {
-      log("Error Retreiving Payload! " + xhr.status + " " + xhr.statusText, "red");
-      throw new Error('Issue Retreiving Payload! #1');
+      fail('Error retrieving the payload: ' + path);
     };
-    // TODO: sleep(1000);
     xhr.send();
-    xhr.onload = function () {
-      log("Payload payload loaded successfully!", "green");
-    }
-    // TODO: sleep(3000);
   };
 
   if (p.fcall(gadgets['mov rax, rdi'], 0x41414141) != 41414141) {
@@ -659,8 +643,8 @@ function userland() {
     storage.session.set("binloader", 1);
     binLoader();
   } else if (embedded_payload) {
+    // runPayload() calls allset() once the blob is copied and started.
     runPayload(payload_location);
-    allset();
   } else {
     throw new Error('No goal selected for exploit!');
   }

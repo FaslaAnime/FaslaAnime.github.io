@@ -28,6 +28,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
+  /* Plain fallbacks first: the PS4 WebKit drops clamp()/var() silently and
+     would otherwise fall back to a 16px default. */
+  font-size: 18px;
   font-size: var(--body);
   line-height: 1.6;
 }
@@ -43,8 +46,13 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 }
 
 .column, .top, .foot {
-  width: min(1440px, calc(100% - 48px));
+  width: 92%;
+  max-width: 1440px;
+  /* margin-inline is CSS3; old PS4 WebKit only knows the physical sides. */
+  margin-left: auto;
+  margin-right: auto;
   margin-inline: auto;
+  width: min(1440px, calc(100% - 48px));
 }
 
 .top {
@@ -59,8 +67,8 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 .toplink { font-size: var(--small); color: var(--muted); padding-bottom: 14px; }
 
 .hero { padding: 28px 0 22px; }
-h1 { font-size: var(--display); font-weight: 600; line-height: 1.25; }
-.lead { margin-top: 14px; font-size: var(--lead); max-width: 62ch; }
+h1 { font-size: 34px; font-size: var(--display); font-weight: 600; line-height: 1.25; }
+.lead { margin-top: 14px; font-size: 20px; font-size: var(--lead); max-width: 62ch; }
 
 .status {
   margin-top: 18px;

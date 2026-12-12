@@ -535,7 +535,7 @@ PS4["13.50"] = {
   k_prison0: 0x1a5c0c0,
   k_rootvnode: 0x2136e90,
   kpatch: "1350.bin", // BUILT (anchored in kernel_1350.elf); kpatch.js 10/10, both neg controls refuse; UNTESTED on hw
-  payload: "hen.bin", // Scene-Collective PS4HEN 2.2.0; kpayload covers 13.02/04/50/52 via get_offsets_for_fw()
+  payload: "goldhen.bin?v=2", // official GoldHEN 2.4b18.14 (13.50 is in its table)
 };
 
 PS4["13.52"] = Object.assign({}, PS4["13.50"], {
@@ -562,7 +562,7 @@ PS4["13.52"] = Object.assign({}, PS4["13.50"], {
 
   kpatch: "1352.bin",
 
-  payload: "goldhen.bin", // official GoldHEN - 13.52 only
+  payload: "goldhen.bin?v=2", // official GoldHEN 2.4b18.14
   fw_status:
     "state=663-LIVE-on-hardware shares=13.50 (webkit+libkernel) " +
     "kernel_rvas=MEASURED-from-kernel_1352.elf (kdump5 tier1 36MB pass=39/0, " +
@@ -591,7 +591,7 @@ PS4["13.02"] = Object.assign({}, PS4["13.00"], {
   k_prison0: 0x1a5c0c0,
   k_rootvnode: 0x2136e90,
   kpatch: "1302.bin", // ported from 1300.c, 18 sites +0x10; HW-PROVEN on 13.02 (KEXEC rc=0, pass=51)
-  payload: "hen.bin", // Scene-Collective PS4HEN 2.2.0; kpayload picks 13.02 table at runtime
+  payload: "goldhen.bin?v=2", // official GoldHEN 2.4b18.14 (13.02 is in its table)
   fw_status:
     "state=663-JB+KPATCH-PROVEN-on-hw-pass=51 shares=13.00 (webkit+libkernel, PRIMITIVE-OK) " +
     "kernel_rvas=MEASURED-from-kernel_1302.elf (16/16 GO) same-kernel-as=13.04 " +
@@ -618,7 +618,7 @@ PS4["13.04"] = Object.assign({}, PS4["13.00"], {
   k_prison0: 0x1a5c0c0,
   k_rootvnode: 0x2136e90,
   kpatch: "1302.bin", // SAME kernel as 13.02 -> reuses the one blob (HW-PROVEN on 13.02)
-  payload: "hen.bin", // Scene-Collective PS4HEN 2.2.0; kpayload picks 13.04 table at runtime
+  payload: "goldhen.bin?v=2", // official GoldHEN 2.4b18.14 (13.04 is in its table)
   fw_status:
     "state=663-JB+KPATCH-via-13.02(pass=51) shares=13.00 (webkit+libkernel, PRIMITIVE-OK) " +
     "kernel_rvas=SAME-KERNEL-AS-13.02 (measured from kernel_1302.elf, 16/16 GO) " +

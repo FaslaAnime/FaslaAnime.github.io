@@ -37,7 +37,9 @@ function terse(s) {
   return s;
 }
 
-const SHOW_LOG = params.get("log") === "1";
+// Log on by default: without it the reason of a failure never reaches the
+// screen. ?log=0 turns it off.
+const SHOW_LOG = params.get("log") !== "0";
 if (SHOW_LOG && document.body) document.body.className = "log";
 function finishUI(ok) {
   if (SHOW_LOG || !document.body) return;
@@ -3157,13 +3159,11 @@ let allDone = false,
                   keepAlive.push(thr);
                   new Uint8Array(thr).fill(0);
                   const thrAddr = bufAddr(thr);
-                  // Smooth bar/pct to 100% just BEFORE GoldHEN starts (no hard snap).
+                  // Prepare the progress bar, but claim nothing yet: the
+                  // payload thread has not been created and its result is
+                  // still unknown. Saying "done" here was a false success.
                   try {
                     document.body.classList.remove("fail");
-                    document.body.classList.add("done");
-                    if (typeof window.__ps4jbProgressComplete === "function") {
-                      window.__ps4jbProgressComplete();
-                    }
                     var successEl = document.getElementById("successMsg");
                     if (successEl) successEl.style.display = "none";
                     var stageEl2 = document.getElementById("stage");
@@ -3184,6 +3184,12 @@ let allDone = false,
                     try {
                       finishUI(true);
                     } catch (eEarlyUI) {}
+                  } else {
+                    try {
+                      if (typeof window.__ps4jbProgressFail === "function") {
+                        window.__ps4jbProgressFail();
+                      }
+                    } catch (eFailUI) {}
                   }
                   mark(
                     "PAYLOAD-RUN",

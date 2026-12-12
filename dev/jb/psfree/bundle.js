@@ -3138,24 +3138,37 @@ async function doLapseInit() {
     if (sysi("setuid", 0) == 0) {
       window.log("\nAlready jailbroken, no need to re-jailbreak.", "green");
 
-      if (sessionStorage.getItem("payload_path") == null) {
-        let currentJbFlavor = user.currentJbFlavor || localStorage.getItem("currentJbFlavor") || "GoldHEN";
-        if (confirm("Load " + currentJbFlavor + "? Otherwise we'll launch a BinLoader!")){
+      // The host always supplies a payload. The old flow asked which enabler to
+      // load and called helpers that are not defined here, so it is gone.
+      var chosen = sessionStorage.getItem("payload_path");
+      if (chosen == null) {
+        chosen = "payload.bin";
+        sessionStorage.setItem("payload_path", chosen);
+      }
 
-          if (currentJbFlavor == "HEN") {
-            HEN();
-          } else GoldHEN();
-          PayloadLoader(sessionStorage.getItem("payload_path"));
-
-        }else runBinLoader();
-      } 
       if (sessionStorage.getItem('binloader')) {
         runBinLoader();
-      }else {
-        PayloadLoader(sessionStorage.getItem("payload_path"));
-        if (typeof jailbreakSuccess == "function"){
-        jailbreakSuccess();
-      }
+      } else {
+        // Success only when the payload thread really started. PayloadLoader
+        // resolves to 1 on success and 0 when anything in it failed. Await it:
+        // returning first made the host announce a failure while the enabler
+        // was still loading.
+        try {
+          var status = await PayloadLoader(chosen);
+          if (status === 1) {
+            if (typeof jailbreakSuccess == "function") jailbreakSuccess();
+          } else {
+            window.log("The console is already rooted, but the payload did not start. Restart and try again.", "red");
+            if (typeof jailbreakFail == "function") {
+              jailbreakFail("النواة مفتوحة بالفعل لكن البايلود ماشتغلش. أعد تشغيل السوني.");
+            }
+          }
+        } catch (payloadError) {
+          window.log("Payload error: " + payloadError, "red");
+          if (typeof jailbreakFail == "function") {
+            jailbreakFail("تعذر تحميل البايلود. أعد تشغيل السوني وجرب تاني.");
+          }
+        }
       }
 
       return 0;

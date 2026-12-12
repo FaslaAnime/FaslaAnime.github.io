@@ -105,22 +105,39 @@ async function doCssFontFaceJailbreak() {
 
     find_all_proc();
 
-    // Avoid reapplying if already done
+    // Avoid reapplying the kernel patches if this boot is already prepared,
+    // but the enabler still has to be injected -- a "jailbreak" the user never
+    // received is worse than an error.
     if (fn.setuid.invoke(0) === -1) {
       jailbreak();
 
       const kpatches_rsp = await fetch(`./ps4/patches/${constants.KPATCH}`);
+      if (!kpatches_rsp.ok) {
+        throw new Error(`kernel patch ${constants.KPATCH} -> HTTP ${kpatches_rsp.status}`);
+      }
       const kpatches_buf = await kpatches_rsp.arrayBuffer();
       const kpatches_u8 = new Uint8Array(kpatches_buf);
+      if (!kpatches_u8.length) {
+        throw new Error(`kernel patch ${constants.KPATCH} is empty`);
+      }
 
       kernel_patches(kpatches_u8);
-
-      const bin_rsp = await fetch(sessionStorage.getItem("payload_path"));
-      const bin_buf = await bin_rsp.arrayBuffer();
-      const bin_u8 = new Uint8Array(bin_buf);
-
-      load_bin(bin_u8);
+    } else {
+      logger.info("Kernel is already prepared on this boot; loading the payload only.");
     }
+
+    const payloadPath = sessionStorage.getItem("payload_path");
+    const bin_rsp = await fetch(payloadPath);
+    if (!bin_rsp.ok) {
+      throw new Error(`payload ${payloadPath} -> HTTP ${bin_rsp.status}`);
+    }
+    const bin_buf = await bin_rsp.arrayBuffer();
+    const bin_u8 = new Uint8Array(bin_buf);
+    if (!bin_u8.length) {
+      throw new Error(`payload ${payloadPath} is empty`);
+    }
+
+    load_bin(bin_u8);
 
     if (typeof jailbreakSuccess == "function"){
         jailbreakSuccess();

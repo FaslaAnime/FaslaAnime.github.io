@@ -2,7 +2,24 @@
 (function () {
   "use strict";
 
-  var params = new URLSearchParams(location.search);
+  /* Older PS4 WebKit has no URLSearchParams. */
+  function queryParam(name) {
+    var raw = (location.search || "").replace(/^\?/, "");
+    if (!raw) return null;
+    var parts = raw.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var key;
+      try { key = decodeURIComponent(kv[0]); } catch (e0) { key = kv[0]; }
+      if (key === name) {
+        if (kv.length < 2) return "";
+        var value = kv[1].replace(/\+/g, " ");
+        try { return decodeURIComponent(value); } catch (e1) { return value; }
+      }
+    }
+    return null;
+  }
+  var params = { get: queryParam };
   var isRun = /run\.html(?:\?|$)/.test(location.pathname);
 
   var payload = params.get("payload") || sessionStorage.getItem("masry_payload") || "goldhen";
@@ -23,13 +40,13 @@
   if (!isRun) {
     var msg = document.getElementById("agMsg");
     if (msg) msg.textContent = "جارٍ تشغيل السلسلة…";
-    var keep = ["mem", "hx1400", "attempts", "verbose", "probe", "stop"];
-    var qs = new URLSearchParams();
+    var keep = ["fw", "payload", "mem", "hx1400", "attempts", "verbose", "probe", "stop", "mode"];
+    var pieces = [];
     keep.forEach(function (k) {
       var v = params.get(k);
-      if (v !== null) qs.set(k, v);
+      if (v !== null) pieces.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
     });
-    var suffix = qs.toString() ? "?" + qs.toString() : "";
+    var suffix = pieces.length ? "?" + pieces.join("&") : "";
     setTimeout(function () { location.replace("./run.html" + suffix); }, 700);
     return;
   }
@@ -46,6 +63,16 @@
     document.body.classList.add("done");
     if (typeof window.masryToast === "function") {
       window.masryToast("ok", "تم تفعيل GoldHEN", "أغلق المتصفح وأعد فتحه");
+    }
+  };
+
+  /* The chain calls this when the kernel stage ran but the enabler did not. */
+  window.jailbreakFail = function (text) {
+    var state = document.getElementById("state");
+    if (state) state.textContent = text || "فشل التهكير، أعد تشغيل الجهاز";
+    document.body.classList.add("fail");
+    if (typeof window.masryToast === "function") {
+      window.masryToast("fail", "فشل التفعيل", "أعد تشغيل السوني وكرّر المحاولة");
     }
   };
 })();

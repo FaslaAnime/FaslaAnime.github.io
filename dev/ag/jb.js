@@ -925,12 +925,26 @@ let mainMf = null,
           /* set before the call, not after: a throw inside the chain can
              still have fired a shot, and that is the case `ran` is for */
           agRan = true;
-          agOk = !!(await ag.runAfterglow(agCtx));
+          const agResult = await ag.runAfterglow(agCtx);
+          /* runAfterglow resolves with an interface object even when the
+             enabler never started; only payload===true is a finished run. */
+          agOk = !!(agResult && agResult.payload);
         }
       } catch (agError) {
         mark("AG-FAIL", agError && agError.message ? agError.message : String(agError));
       }
       finishUI(agOk, agRan);
+      /* finishUI is a no-op while log mode is on, and afterglow itself only
+         reports success. A run that stopped before the enabler must still
+         say so, unless the page was sent home or the chain already reported
+         success before throwing. */
+      if (!agOk && !PROBE_MODE && !SENT_HOME &&
+          !document.body.classList.contains("done") &&
+          typeof window.jailbreakFail === "function") {
+        window.jailbreakFail(agRan
+          ? "الكيرنل اتفتح لكن البايلود ماشتغلش. أعد تشغيل السوني."
+          : "السلسلة فشلت. أعد تشغيل السوني وجرب تاني.");
+      }
       // Swap the address out. The browser restores the last one after a
       // reload, and an enabler that restarts SceShellUI causes exactly that
       // reload -- so the last address must not be the one that runs the

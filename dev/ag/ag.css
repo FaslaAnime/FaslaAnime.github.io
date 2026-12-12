@@ -17,6 +17,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--arabic);
+  /* Plain size first: PS4 WebKit ignores clamp() and would use 16px. */
+  font-size: 18px;
   font-size: clamp(16px, 1.5vw, 20px);
   line-height: 1.55;
 }
@@ -26,15 +28,21 @@ h1, p { margin: 0; }
 /* Sized for the PS4 browser on a TV: a wide, centred column instead of a
    narrow mobile-width strip with half the screen left empty. */
 .column, .top {
-  width: min(1560px, calc(100% - 48px));
+  width: 94%;
+  max-width: 1560px;
+  margin-left: auto;
+  margin-right: auto;
   margin-inline: auto;
+  width: min(1560px, calc(100% - 48px));
 }
 /* The card fills the screen height, so the browser never shows a large empty
    block under the content on a TV. */
 .column {
   background: var(--surface);
+  padding: 28px;
   padding: clamp(20px, 2vw, 36px);
   border-radius: var(--radius);
+  min-height: 70vh;
   min-height: calc(100vh - 170px);
 }
 .top { display: flex; justify-content: space-between; align-items: baseline; padding-top: clamp(20px, 2.4vw, 48px); padding-bottom: 20px; }
@@ -42,8 +50,8 @@ h1, p { margin: 0; }
 .brand .latin { color: var(--muted); }
 .toplink { font-size: 14px; color: var(--muted); text-decoration: none; }
 .toplink:hover { color: var(--accent); }
-h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-.lead { margin-top: 12px; font-size: clamp(16px, 1.7vw, 20px); max-width: 60ch; }
+h1 { font-size: 32px; font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.lead { margin-top: 12px; font-size: 18px; font-size: clamp(16px, 1.7vw, 20px); max-width: 60ch; }
 .warn { margin-top: 12px; color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); border-inline-start: 2px solid var(--accent); padding-inline-start: 12px; max-width: 60ch; }
 /* prominent, eye-comfortable contact line — large text, warm contrast, no motion */
 .jb-contact {
@@ -96,6 +104,7 @@ h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02e
      an RTL page. */
   direction: ltr;
   text-align: left;
+  font: 12px/1.45 Consolas, monospace;
   font: clamp(11px, 1.1vw, 14px)/1.5 Consolas, monospace;
   color: var(--ink);
 }

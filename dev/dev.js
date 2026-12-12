@@ -7,17 +7,41 @@
 (function () {
   "use strict";
 
-  // Must match the folders in this directory.
+  /* The PS4 browser on older firmware has no URLSearchParams, so the host
+     reads its own query string instead of assuming a modern WebKit. */
+  function queryParam(name) {
+    var raw = (location.search || "").replace(/^\?/, "");
+    if (!raw) return null;
+    var parts = raw.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var key;
+      try { key = decodeURIComponent(kv[0]); } catch (e0) { key = kv[0]; }
+      if (key === name) {
+        if (kv.length < 2) return "";
+        var value = kv[1].replace(/\+/g, " ");
+        try { return decodeURIComponent(value); } catch (e1) { return value; }
+      }
+    }
+    return null;
+  }
+
+  // Must match the folders in this directory. Order matters: the narrow rows
+  // (only: [...]) come before a wider range that would otherwise swallow them.
   var OPTIONS = [
     { fw: "4.50", label: "4.50 – 5.07", chain: "bpf", chainName: "BPF Double Free", min: 450, max: 507 },
     { fw: "6.00", label: "6.00 – 6.69", chain: "cssfontface", chainName: "CSSFontFace + Lapse", min: 600, max: 669 },
     { fw: "6.70", label: "6.70 – 6.72", chain: "badhoist", chainName: "BadHoist", min: 670, max: 672 },
-    { fw: "9.00", label: "9.00 – 9.60", chain: "psfree", chainName: "PSFree + Lapse", only: [900, 903, 904, 950, 951, 960] },
     { fw: "7.00", label: "7.00 – 8.52", chain: "cssfontface", chainName: "CSSFontFace + Lapse", min: 700, max: 852 },
+    { fw: "9.00", label: "9.00 – 9.60", chain: "psfree", chainName: "PSFree + Lapse", only: [900, 903, 904, 950, 951, 960] },
+    { fw: "10.00", label: "10.00 – 11.02", chain: "cssfontface", chainName: "CSSFontFace + Lapse", min: 1000, max: 1102 },
     { fw: "11.50", label: "11.50 – 12.02", chain: "slopkit", chainName: "Slopkit Lapse", min: 1150, max: 1202 },
     { fw: "12.50", label: "12.50 – 13.00", chain: "slopkit", chainName: "Slopkit Netctrl", min: 1250, max: 1300 },
     { fw: "13.02", label: "13.02 – 13.52", chain: "relapse", chainName: "Slopkit Relapse", only: [1302, 1304, 1350, 1352] },
-    { fw: "14.00", label: "14.00 – 14.02", chain: "afterglow", chainName: "Afterglow", only: [1400, 1402] }
+    { fw: "14.00", label: "14.00", chain: "afterglow", chainName: "Afterglow", only: [1400] },
+    // 14.02 shares the 14.00 entry in the afterglow table (same kernel plan) and
+    // GoldHEN 2.4b18.14 lists it, so the row is offered instead of "unsupported".
+    { fw: "14.02", label: "14.02", chain: "afterglow", chainName: "Afterglow", only: [1402] }
   ];
 
   var deviceEl = document.getElementById("devDevice");
@@ -77,13 +101,29 @@
   }
 
   var detected = detect();
+
+  // A bookmark can carry ?fw=13.52 when the user agent is not recognised.
+  var forcedFw = queryParam("fw");
+  if (forcedFw) {
+    var fm = /^(\d+)\.([0-9a-fA-F]+)$/.exec(forcedFw.trim());
+    if (fm) {
+      var fmMajor = parseInt(fm[1], 10);
+      var fmNumber = fmMajor * 100 + parseInt(fm[2], 10);
+      var fmOption = optionFor(fmNumber) ||
+        optionFor(fmMajor * 100 + parseInt(fm[2], 16));
+      if (fmOption) {
+        detected = { isPs4: true, key: forcedFw.trim(), number: fmNumber, option: fmOption };
+      }
+    }
+  }
+
   var selected = 0;
 
   if (detected.option) {
     selected = OPTIONS.indexOf(detected.option);
   } else {
     // A bookmark can carry ?chain= when the detection misses.
-    var forced = new URLSearchParams(location.search).get("chain");
+    var forced = queryParam("chain");
     if (forced) {
       for (var f = 0; f < OPTIONS.length; f++) {
         if (OPTIONS[f].chain === forced) { selected = f; break; }

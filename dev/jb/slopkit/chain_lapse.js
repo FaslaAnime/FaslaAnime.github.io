@@ -3825,7 +3825,14 @@ function makeRpc(worker) {
                     : jailbroken ? "ROOT -- NO REBOOT NEEDED"
                     : "REPAIRED -- NO REBOOT NEEDED";
                 stateEl.className = "ok";
-                window.jailbreakSuccess();
+                // Only a run where the enabler actually started is a success.
+                if (payloadRunning && typeof window.jailbreakSuccess === "function") {
+                    window.jailbreakSuccess();
+                } else if (!payloadRunning && typeof window.jailbreakFail === "function") {
+                    window.jailbreakFail(kpatched
+                        ? "الكيرنل اتفتح بس البايلود ماشتغلش. أعد تشغيل السوني."
+                        : "السلسلة وقفت قبل البايلود. أعد تشغيل السوني وجرب تاني.");
+                }
             } catch (e) { }
         }
     }

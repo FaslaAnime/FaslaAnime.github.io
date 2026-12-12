@@ -3,26 +3,57 @@
 (function () {
   "use strict";
 
-  var params = new URLSearchParams(location.search);
+  /* Old PS4 WebKit (4.50 - 5.07) has no URLSearchParams. */
+  function queryParam(name) {
+    var raw = (location.search || "").replace(/^\?/, "");
+    if (!raw) return null;
+    var parts = raw.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      var key;
+      try { key = decodeURIComponent(kv[0]); } catch (e0) { key = kv[0]; }
+      if (key === name) {
+        if (kv.length < 2) return "";
+        var value = kv[1].replace(/\+/g, " ");
+        try { return decodeURIComponent(value); } catch (e1) { return value; }
+      }
+    }
+    return null;
+  }
+  var params = { get: queryParam };
   var isRun = /run\.html(?:\?|$)/.test(location.pathname);
 
-  var payload = params.get("payload") || sessionStorage.getItem("masry_bpf_payload") || "hen";
+  var payload = params.get("payload") || sessionStorage.getItem("masry_bpf_payload") || "goldhen";
   var fw = params.get("fw") || sessionStorage.getItem("masry_bpf_fw") || "";
   sessionStorage.setItem("masry_bpf_payload", payload);
   sessionStorage.setItem("masry_bpf_fw", fw);
 
-  var bin = payload === "goldhen" ? "./goldhen.bin" : "./hen.bin";
+  var bin = payload === "hen" ? "./hen.bin" : "./goldhen.bin";
   sessionStorage.setItem("payload_path", bin);
+  // A BinLoader flag left over from an earlier run would skip the payload.
+  try { sessionStorage.removeItem("binloader"); } catch (eBin) {}
+
+  // The chain asks the host whether the chosen payload is an ELF file before
+  // it decides how to load it. This host only ships raw .bin enablers, so the
+  // answer is always no -- and answering at all is what keeps the vendored
+  // chain from throwing a ReferenceError.
+  window.isPayloadElf = function (path) {
+    return /\.elf(?:\?|$)/i.test(String(path || ""));
+  };
 
   var fwEl = document.getElementById("agFw");
   var payloadEl = document.getElementById("agPayload");
   if (fwEl) fwEl.textContent = fw || "من الجهاز";
-  if (payloadEl) payloadEl.textContent = payload === "goldhen" ? "GoldHEN 2.4b18.14" : "PS4HEN";
+  if (payloadEl) payloadEl.textContent = payload === "hen" ? "PS4HEN" : "GoldHEN 2.4b18.14";
 
   if (!isRun) {
     var msg = document.getElementById("agMsg");
     if (msg) msg.textContent = "جارٍ تشغيل السلسلة…";
-    setTimeout(function () { location.replace("./run.html"); }, 700);
+    // Keep the hand-off explicit: a reload of run.html must not fall back to
+    // the default payload just because session storage was cleared.
+    var target = "./run.html?fw=" + encodeURIComponent(fw) +
+      "&payload=" + encodeURIComponent(payload);
+    setTimeout(function () { location.replace(target); }, 700);
     return;
   }
 
@@ -46,10 +77,14 @@
     }
   };
 
-  // Upstream reads the firmware straight from the PS4 user agent.
+  // Upstream reads the firmware straight from the PS4 user agent and compares
+  // it as a number (and tests a few exact values with ===), so return a Number
+  // rather than the matched string.
   window.getPs4FwVersion = function () {
     var m = /PlayStation\s+4[\/ ](\d+\.\d+)/.exec(navigator.userAgent || "");
-    return m ? m[1] : null;
+    if (!m) return 0;
+    var n = parseFloat(m[1]);
+    return isNaN(n) ? 0 : n;
   };
 
   window.storage = {

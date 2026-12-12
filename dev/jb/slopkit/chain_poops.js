@@ -2462,10 +2462,19 @@ let allDone = false;
               : triplets ? "FAILED IN leak_kqueue (triple free was OK) -- REBOOT"
               : committed ? "FAILED IN triple free -- REBOOT"
               : "no commit", allDone ? "ok" : kv ? "warn" : "bad");
-		window.jailbreakSuccess();
+		if (allDone && typeof window.jailbreakSuccess === "function") {
+			window.jailbreakSuccess();
+		} else if (!allDone && typeof window.jailbreakFail === "function") {
+			window.jailbreakFail(kv
+				? "الكيرنل اتفتح بس البايلود ماشتغلش. أعد تشغيل السوني."
+				: "السلسلة فشلت. أعد تشغيل السوني وجرب تاني.");
+		}
     } catch (e) {
         mark("STEP10-FAILED", (e && e.message) ? e.message : String(e));
         state("FAILED -- see log", "bad");
+        if (typeof window.jailbreakFail === "function") {
+            window.jailbreakFail("السلسلة فشلت. أعد تشغيل السوني وجرب تاني.");
+        }
     } finally {
 
         if (uafSock) mark("UAF-SOCK-LEFT-OPEN", "fd=" + uafSock);

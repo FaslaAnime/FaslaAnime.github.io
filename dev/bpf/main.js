@@ -39,9 +39,8 @@ function awaitpl() {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', './success', true);
     xhr.send();
-    if (typeof jailbreakSuccess === "function") {
-        jailbreakSuccess();
-    }
+    // BinLoader mode does not mean an enabler is running, so it must not be
+    // reported as success.
     log('\nAwaiting Payload on port 9020...', 'green');
 }
 
