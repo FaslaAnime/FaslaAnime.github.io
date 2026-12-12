@@ -43,7 +43,7 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 }
 
 .column, .top, .foot {
-  width: min(1080px, calc(100% - 40px));
+  width: min(1440px, calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -58,7 +58,7 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 .brand-latin { color: var(--muted); font-weight: 400; }
 .toplink { font-size: var(--small); color: var(--muted); padding-bottom: 14px; }
 
-.hero { padding: 48px 0 36px; }
+.hero { padding: 28px 0 22px; }
 h1 { font-size: var(--display); font-weight: 600; line-height: 1.25; }
 .lead { margin-top: 14px; font-size: var(--lead); max-width: 62ch; }
 
@@ -87,7 +87,9 @@ h1 { font-size: var(--display); font-weight: 600; line-height: 1.25; }
 .btn[disabled] { background: var(--line); color: var(--muted); cursor: default; }
 
 .log {
-  margin-top: 22px;
+  margin-top: 18px;
+  width: fit-content;
+  min-width: 260px;
   max-width: 100%;
   padding: 12px 14px;
   background: var(--panel);
@@ -104,7 +106,7 @@ h1 { font-size: var(--display); font-weight: 600; line-height: 1.25; }
 .hint { margin-top: 16px; font-size: var(--small); color: var(--muted); max-width: 70ch; }
 .hint b { color: var(--ink); font-weight: 600; }
 
-.block { padding: 32px 0; border-top: 1px solid var(--line); }
+.block { padding: 24px 0; border-top: 1px solid var(--line); }
 .block h2 { font-size: var(--head); font-weight: 600; }
 .intro { margin-top: 8px; color: var(--muted); font-size: var(--body); max-width: 70ch; }
 .note { margin-top: 14px; font-size: var(--small); color: var(--accent); }

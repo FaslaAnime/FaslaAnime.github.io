@@ -26,10 +26,17 @@ h1, p { margin: 0; }
 /* Sized for the PS4 browser on a TV: a wide, centred column instead of a
    narrow mobile-width strip with half the screen left empty. */
 .column, .top {
-  width: min(1120px, calc(100% - 40px));
+  width: min(1560px, calc(100% - 48px));
   margin-inline: auto;
 }
-.column { background: var(--surface); padding: clamp(20px, 2.4vw, 40px); border-radius: var(--radius); }
+/* The card fills the screen height, so the browser never shows a large empty
+   block under the content on a TV. */
+.column {
+  background: var(--surface);
+  padding: clamp(20px, 2vw, 36px);
+  border-radius: var(--radius);
+  min-height: calc(100vh - 170px);
+}
 .top { display: flex; justify-content: space-between; align-items: baseline; padding-top: clamp(20px, 2.4vw, 48px); padding-bottom: 20px; }
 .brand { font-size: 14px; font-weight: 600; text-decoration: none; }
 .brand .latin { color: var(--muted); }
@@ -78,8 +85,8 @@ h1 { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.02e
   background: var(--bg);
   border-radius: var(--radius);
   padding: 14px;
-  min-height: 160px;
-  max-height: 50vh;
+  min-height: 26vh;
+  max-height: 45vh;
   overflow-x: hidden;
   overflow-y: auto;
   white-space: pre-wrap;
