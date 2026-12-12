@@ -129,41 +129,25 @@ function startbpfDoubleFree() {
 };
 
 // Load exploit files
+//
+// These seven files sit next to this one. The old version pointed at
+// ./src/bpf-double-free/ (missing) and used babel helpers (_asyncToGenerator,
+// _regenerator) that are not defined anywhere, so the chain never started on
+// 4.50 - 5.07. A plain promise chain does the same job and works on old WebKit.
 function loadBpfDoubleFree() {
     log("Setting up bpf double free...");
-    return _loadBpfDoubleFree.apply(this, arguments);
-}
-function _loadBpfDoubleFree() {
-    _loadBpfDoubleFree = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
-        return _regenerator().w(function (_context1) {
-            while (1) switch (_context1.n) {
-                case 0:
-                    _context1.n = 1;
-                    return getScript("./src/bpf-double-free/common.js", false);
-                case 1:
-                    _context1.n = 2;
-                    return getScript("./src/bpf-double-free/rop.js", false);
-                case 2:
-                    _context1.n = 3;
-                    return getScript("./src/bpf-double-free/offsets.js", false);
-                case 3:
-                    _context1.n = 4;
-                    return getScript("./src/bpf-double-free/kernelExploit_bpf_double_free.js", false);
-                case 4:
-                    _context1.n = 5;
-                    return getScript("./src/bpf-double-free/userland.js", false);
-                case 5:
-                    _context1.n = 6;
-                    return getScript("./src/bpf-double-free/webkitExploit_stackUnitializedRead.js", false);
-                case 6:
-                    _context1.n = 7;
-                    return getScript("./src/bpf-double-free/webkitExploit_haveABadTime.js", false);
-                case 7:
-                    startbpfDoubleFree(0);
-                case 8:
-                    return _context1.a(2);
-            }
-        }, _callee1);
-    }));
-    return _loadBpfDoubleFree.apply(this, arguments);
+    var files = [
+        "./common.js",
+        "./rop.js",
+        "./offsets.js",
+        "./kernelExploit_bpf_double_free.js",
+        "./userland.js",
+        "./webkitExploit_stackUnitializedRead.js",
+        "./webkitExploit_haveABadTime.js"
+    ];
+    return files.reduce(function (chain, file) {
+        return chain.then(function () { return getScript(file, false); });
+    }, Promise.resolve()).then(function () {
+        return startbpfDoubleFree(0);
+    });
 }

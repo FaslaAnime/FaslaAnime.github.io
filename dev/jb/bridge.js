@@ -46,8 +46,23 @@
     var el = document.getElementById(id);
     if (el) el.append(text);
   }
+  // Every chain finishes by calling setState with a known Arabic sentence.
+  // The notice is fired from here once, so all chains report the same way.
+  var lastNotice = "";
+  function notify(kind, title, text) {
+    if (typeof window.masryToast !== "function") return;
+    if (kind + title === lastNotice) return;
+    lastNotice = kind + title;
+    window.masryToast(kind, title, text);
+  }
   function setState(text) {
     setText("state", text);
+    var value = String(text || "");
+    if (value.indexOf("فشل") === 0) {
+      notify("fail", "فشل التفعيل", "أعد تشغيل السوني وكرّر المحاولة");
+    } else if (value.indexOf("تم التفعيل") === 0 || value.indexOf("تم تفعيل") === 0) {
+      notify("ok", "تم تفعيل GoldHEN", "أغلق المتصفح وأعد فتحه");
+    }
   }
 
   var label = "Slopkit Relapse";

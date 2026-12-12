@@ -130,5 +130,7 @@ async function doCssFontFaceJailbreak() {
     logger.error(e.message);
     logger.error(e.stack);
     //mem.free_all();
+    // Rethrow so the host shows a failure instead of "already finished".
+    throw e;
   }
 }

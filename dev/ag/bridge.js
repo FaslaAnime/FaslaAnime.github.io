@@ -44,5 +44,8 @@
     var state = document.getElementById("state");
     if (state) state.textContent = "تم تفعيل HEN. أغلق المتصفح وأعد فتحه";
     document.body.classList.add("done");
+    if (typeof window.masryToast === "function") {
+      window.masryToast("ok", "تم تفعيل GoldHEN", "أغلق المتصفح وأعد فتحه");
+    }
   };
 })();

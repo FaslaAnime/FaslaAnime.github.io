@@ -41,6 +41,9 @@
   window.jailbreakSuccess = function () {
     if (stateEl) stateEl.textContent = "تم تفعيل HEN. أغلق المتصفح وأعد فتحه";
     document.body.classList.add("done");
+    if (typeof window.masryToast === "function") {
+      window.masryToast("ok", "تم تفعيل GoldHEN", "أغلق المتصفح وأعد فتحه");
+    }
   };
 
   // Upstream reads the firmware straight from the PS4 user agent.
@@ -67,26 +70,14 @@
   }
   window.getScript = getScript;
 
-  var files = [
-    "./main.js",
-    "./common.js",
-    "./rop.js",
-    "./offsets.js",
-    "./kernelExploit_bpf_double_free.js",
-    "./userland.js",
-    "./webkitExploit_stackUnitializedRead.js",
-    "./webkitExploit_haveABadTime.js"
-  ];
-
-  files.reduce(function (chain, file) {
-    return chain.then(function () { return getScript(file); });
-  }, Promise.resolve()).then(function () {
-    log("الملفات المحلية جاهزة. بدء السلسلة…", "dim");
-    if (typeof window.startbpfDoubleFree === "function") {
-      window.startbpfDoubleFree(0);
-    } else {
-      log("تعذر بدء السلسلة. أعد فتح الصفحة.", "red");
+  // Only main.js is loaded here. main.js loads the rest of the chain through
+  // loadBpfDoubleFree() and then starts it once, so nothing runs twice.
+  getScript("./main.js").then(function () {
+    log("ملف السلسلة جاهز. بدء السلسلة…", "dim");
+    if (typeof window.loadBpfDoubleFree === "function") {
+      return window.loadBpfDoubleFree();
     }
+    throw new Error("main.js did not define loadBpfDoubleFree");
   }).catch(function (e) {
     log("تعذر تحميل السلسلة: " + (e && e.message), "red");
   });

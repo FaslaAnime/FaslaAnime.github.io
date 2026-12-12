@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مصري / Masry — الهوست الأساسي</title>
-<meta name="description" content="الهوست الأساسي لمصري، مبني من الصفر داخل الموقع، يشغّل كل السلاسل المحلية دون أي هوست خارجي.">
-<meta name="theme-color" content="#0c0a08">
+<title>مصري / Masry — تفعيل الجولد هين</title>
+<meta name="description" content="مصري (Masry): هوست تفعيل سوني 4 داخل الموقع. اختار نسخة جهازك واضغط فعّل التهكير.">
+<meta name="theme-color" content="#14120f">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -17,61 +17,46 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="../index.html">مصري <span class="brand-latin">Masry</span></a>
-  <a class="toplink" href="../index.html">الرئيسية ←</a>
+  <a class="brand" href="./index.html">مصري <span class="brand-latin">Masry</span></a>
+  <span class="toplink">صفحة واحدة</span>
 </header>
 
 <main class="column">
-  <h1>الهوست الأساسي لمصري</h1>
-  <p class="lead">واجهة أصلية مكتوبة هنا، بتشغّل كل السلاسل المخزّنة جوه الموقع. مفيش هوست خارجي ولا رابط لشخص تاني.</p>
-  <p class="warn">التفعيل الفعلي محتاج تجربة على PS4 حقيقي. استخدم حساب منفصل ونسخة احتياطية قبل أي تفعيل.</p>
-  <p class="jb-contact">محتاج مساعدة تواصل مع مطور الموقع محمد <a class="latin" dir="ltr" href="https://wa.me/966577384607">0577384607</a></p>
-  <p class="hint">على السوني: حرّك <b>D-Pad</b> أو العصا للوصول للزرار، واضغط <b>X</b> للتفعيل. لو ظهرت رسالة «الموقع مش بيستجيب»، اختار <b>متابعة / انتظار</b> وسيب المتصفح مفتوح لحد ما السلسلة تخلص.</p>
-  <div class="actions">
-    <button class="btn" id="startBtn" type="button">فعّل التهكير</button>
-  </div>
-  <div class="progress" id="progress" hidden>
-    <div class="progress-head"><span id="progressLabel">جارٍ تجهيز الكاش…</span><b id="progressPct" dir="ltr">0%</b></div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <p class="progress-note" id="progressNote">…</p>
-  </div>
-  <pre class="log" id="log" aria-live="polite">جاهز.</pre>
 
-  <section class="panel" data-ui aria-label="كشف الجهاز والنسخة">
-    <div class="panel-head"><span>الفحص</span><span>مباشر</span></div>
-    <div class="panel-row"><span>الجهاز</span><b id="devDevice">…</b></div>
-    <div class="panel-row"><span>النسخة المكتشفة</span><b id="devFw" dir="ltr">…</b></div>
-    <div class="panel-row"><span>السلسلة المقترحة</span><b id="devChain" dir="ltr">…</b></div>
-    <div class="panel-row"><span>الحالة</span><b id="devState">…</b></div>
-    <div class="panel-row"><span>الكاش</span><b id="devCache">…</b></div>
-  </section>
-  <p class="chain-note">التغطية: 4.50 – 5.07 عبر BPF، و6.00 – 12.02 و12.50 – 13.52 عبر المحرك، و14.00 – 14.02 عبر Afterglow. النطاق 12.03 – 12.49 مفيش له سلسلة محلية.</p>
-
-  <section class="block" aria-labelledby="pick-title">
-    <h2 id="pick-title">اختر نسخة الجهاز</h2>
-    <p class="intro">لو الكشف التلقائي ما شافش النسخة، اختارها بإيدك من القائمة.</p>
-    <label class="field">
-      <span>النسخة</span>
-      <select id="fwSelect"></select>
-    </label>
-    <p class="chain-note" id="chainNote">…</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">فعّل الجولد هين من متصفح السوني</h1>
+    <p class="lead">الناسخة المكتشفة تتشغّل على طول. مفيش تحميل مسبق، ومفيش هوست خارجي، وكل الملفات جوه الموقع.</p>
+    <p class="status">
+      <span id="devDevice">…</span>
+      <span class="dot">·</span>
+      <span>النسخة <b id="devFw" dir="ltr">…</b></span>
+      <span class="dot">·</span>
+      <b id="devState">…</b>
+    </p>
+    <div class="actions">
+      <button class="btn" id="startBtn" type="button">فعّل التهكير</button>
+    </div>
+    <pre class="log" id="log" aria-live="polite">جاهز.</pre>
+    <p class="hint">على السوني: <b>D-Pad</b> أو العصا للوصول للزرار، و<b>X</b> للتفعيل. لو ظهرت رسالة «الموقع مش بيستجيب» اختار <b>انتظار</b> وسيب المتصفح مفتوح.</p>
   </section>
 
-  <section class="block" aria-labelledby="reboot-title">
-    <h2 id="reboot-title">بعد إعادة تشغيل السوني</h2>
-    <p class="intro">التهكير مش دائم: الـ HEN بيشتغل في الرام، وأي ريستارت بينظّفه. متصفح السوني كمان مبيفتحش نفسه من غير تدخل منك، فالسلسلة لازم تتشغّل من جديد بعد كل تشغيل.</p>
-    <ol class="steps-list">
-      <li>افتح متصفح السوني.</li>
-      <li>افتح الموقع من المفضلة.</li>
-      <li>اضغط «فعّل التهكير» واستنى لحد ما السلسلة تخلص.</li>
-    </ol>
-    <p class="chain-note">اللي بيفضل محفوظ هو إعدادات الـ DNS بس.</p>
+  <section class="block" aria-labelledby="fw-title">
+    <h2 id="fw-title">النسخ</h2>
+    <p class="intro">لو الكشف التلقائي ما عرفش نسختك، اختارها من القائمة. اختيار النسخة بيغيّر السلسلة، وبعدها اضغط الزرار فوق.</p>
+    <p class="note" id="chainNote">…</p>
+    <div id="fwList" class="rows"></div>
   </section>
 
-  <section class="block" aria-labelledby="about-title">
-    <h2 id="about-title">عن هذه الواجهة</h2>
-    <p class="intro">الكود والشكل هنا مكتوبين من الصفر لهذا الموقع. ملفات الاستغلال والبايلودات نفسها بحث وتطوير ناس تانية، تحت رخصة <span class="latin">AGPL-3.0</span>، ومخزّنة محلياً في <code>jb/</code> و<code>ag/</code> و<code>bpf/</code>. الإسناد الكامل موجود في ملفات <code>NOTICE.md</code>.</p>
+  <section class="block" aria-labelledby="notes-title">
+    <h2 id="notes-title">قبل ما تبدأ</h2>
+    <dl class="notes">
+      <div><dt>التحديث</dt><dd>ادخل DNS يدوي: الأساسي <span class="latin">62.210.38.117</span> وسيب الثاني فاضي، عشان الجهاز ما ينزّلش تحديث يقفل السلسلة.</dd></div>
+      <div><dt>المتصفح</dt><dd>امسح الكوكيز والكاش مرة واحدة، وضيف الرابط للمفضلة.</dd></div>
+      <div><dt>بعد الريستارت</dt><dd>الـ HEN بيشتغل في الرام وبيختفي مع كل إعادة تشغيل. ارجع للصفحة دي وكرّر التفعيل.</dd></div>
+      <div><dt>14.04</dt><dd>مفيش سلسلة محلية للنسخة دي. لو جهازك عليها، التفعيل مش متاح.</dd></div>
+    </dl>
   </section>
+
 </main>
 
 <footer class="foot">
@@ -80,6 +65,7 @@
   <p class="rights">© 2026 Mohamed_0_9 · مصري / Masry.</p>
 </footer>
 
+<script src="toast.js"></script>
 <script src="dev.js"></script>
 </body>
 </html>
