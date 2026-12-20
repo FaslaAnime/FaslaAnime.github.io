@@ -41,7 +41,8 @@
     { fw: "14.00", label: "14.00", chain: "afterglow", chainName: "Afterglow", only: [1400] },
     // 14.02 shares the 14.00 entry in the afterglow table (same kernel plan) and
     // GoldHEN 2.4b18.14 lists it, so the row is offered instead of "unsupported".
-    { fw: "14.02", label: "14.02", chain: "afterglow", chainName: "Afterglow", only: [1402] }
+    { fw: "14.02", label: "14.02", chain: "afterglow", chainName: "Afterglow", only: [1402] },
+    { fw: "14.04", label: "14.04", chain: "ag1404", chainName: "14.04hen + GoldHEN 2.4b19", only: [1404] }
   ];
 
   var deviceEl = document.getElementById("devDevice");
@@ -164,6 +165,9 @@
     }
     if (option.chain === "afterglow") {
       return "./ag/index.html?fw=" + encodeURIComponent(fw) + "&payload=goldhen";
+    }
+    if (option.chain === "ag1404") {
+      return "./ag1404/index.html?fw=" + encodeURIComponent(fw) + "&payload=goldhen";
     }
     return "./jb/" + option.chain + "/index.html?fw=" + encodeURIComponent(fw) +
       "&payload=goldhen";
