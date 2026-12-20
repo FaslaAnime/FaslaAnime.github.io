@@ -263,6 +263,10 @@
         + "FATAL:(__st&&__st.FATAL)||null,"
         + "HALTED:(__st&&(__st.HALTED||(__z&&__z.HALTED)))||null,"
         + "gate:!!(__z&&__z.F_GATE),"
+        + "pair:(__z&&__z.F_GATE&&__z.F_GATE.pair)||null,"
+        + "exc:(__z&&__z.EXC)||null,"
+        + "kstep:(__ra&&__ra.KX&&__ra.KX.step)||null,"
+        + "kxexc:(__ra&&__ra.KX&&__ra.KX.EXC)||null,"
         + "alreadyPatched:!!(__ra&&__ra.KX&&__ra.KX.alreadyPatchedAll)});"
         + "})()";
 
