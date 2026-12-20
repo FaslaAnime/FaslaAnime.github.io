@@ -57,9 +57,9 @@
   window.H4 = H;
 
   var URL4 = "patches/adh.bin";
-  var WANT_BYTES = 6764, WANT_ENTRY = 0x5, CH = 0x10000;
-  var WANT_CHUNKS = 1, WANT_SUM = 0x0008487b;
-  var WANT_SHA = "9c9767d62faf9f2d7ed3c02c180b583bdeb16dc58775f39bc0969244b031ff10";
+  var WANT_BYTES = 2963, WANT_ENTRY = 0x5, CH = 0x10000;
+  var WANT_CHUNKS = 1, WANT_SUM = 0x00049baf;
+  var WANT_SHA = "786f7ba15d7e61eaae660ac78449b8fbc73bd7b0f0d4b74d1c85d54b327b09d8";
   var P1400 = [0x66,0x81,0xfe,0x78,0x05,0x75,0x09,0x31,0xc0];
   var P1402 = [0x66,0x81,0xfe,0x7a,0x05,0x75,0x09,0x31,0xc0];
   var P1404 = [0x66,0x81,0xfe,0x7c,0x05,0x75,0x09,0x31,0xc0];
@@ -252,7 +252,7 @@
       return "pthread_create prologue 0x" + hx2(pb) + " -- refusing";
     var hbuf = alloc(64); hbuf.u8.fill(0);
     var rc = callAddr(pthr, hbuf.addr, new int64(0, 0),
-                      H.map, new int64(0, 0)).i32 | 0;
+                      H.map, H.map).i32 | 0;
     var handle = new int64(hbuf.dv.getUint32(0, true),
                            hbuf.dv.getUint32(4, true));
     H.started = (rc === 0);

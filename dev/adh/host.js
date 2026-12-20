@@ -217,7 +217,7 @@
     },
     {
       label: "launch",
-      path: null, lit: "H4.go('LAUNCH')",
+      path: null, lit: "(function(){var __r=H4.go('LAUNCH');for(var __i=0;__i<5000000;__i++){}function __rd(off){try{return p.read4(H4.map.add32(off))>>>0;}catch(e){return 0;}}var __o;try{__o=JSON.parse(__r);}catch(e){__o={go:__r};}__o.adh_dev=__rd(0x70000);__o.adh_api=__rd(0x70004);__o.adh_rc=__rd(0x70008)|0;__o.adh_magic=__rd(0x7000c);__o.adh_dev2=__rd(0x70010);__o.adh_dmem=__rd(0x70014)|0;__o.adh_uid0=__rd(0x70018)|0;__o.adh_uid1=__rd(0x7001c)|0;__o.adh_suid=__rd(0x70020)|0;__o.adh_oerr=__rd(0x70024)|0;__o.adh_names=__rd(0x70028);__o.adh_h594=__rd(0x7002c)|0;__o.adh_rc594=__rd(0x70030)|0;__o.adh_h594b=__rd(0x70034)|0;__o.adh_rc594b=__rd(0x70038)|0;__o.adh_marker=__rd(0x7003c);return JSON.stringify(__o);})()",
       gates: ['"started":true'], timeout: 180000
     }
   ];

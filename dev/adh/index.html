@@ -106,7 +106,7 @@
 </style>
 </head>
 <body>
-<script src="./host.js?v=fw1404-165a815b25db"></script>
+<script src="./host.js?v=fw1404-4ecb943152bc"></script>
 <div id="state"></div><div id="out"></div>
 <main>
   <section id="card">
@@ -221,7 +221,7 @@
     x.open("GET","patches/adh.bin",true);x.responseType="arraybuffer";x.timeout=45000;
     x.onload=function(){
       var buf=x.response;
-      if(x.status!==200||!buf||buf.byteLength!==6764){
+      if(x.status!==200||!buf||buf.byteLength!==2963){
         if(BUTTON){BUTTON.className="bad";BUTTON.textContent="STOP";}
         if(STATUS){STATUS.className="bad";STATUS.textContent="ADH preload failed or has wrong length.";}
         return;
@@ -381,7 +381,7 @@
    URL AppCache has no entry for, so the browser fetches a new page straight
    from the network. */
 (function(){
-  var BUILD = "fw1404-165a815b25db"; // @bump-build
+  var BUILD = "fw1404-4ecb943152bc"; // @bump-build
   var el=document.getElementById("buildmsg");
   var ub=document.getElementById("updbtn");
   var base="build "+BUILD;
@@ -489,6 +489,61 @@
       navigator.serviceWorker.register("./sw.js").then(function(reg){
         try{ reg.update(); }catch(e){}
       }).catch(function(){});
+    }catch(e){}
+  });
+})();
+</script>
+<script>
+/* ADH-LOGSAVE: when this page is served over http by tools/log_server.py,
+   the transcript is posted to the PC whenever the run changes step or
+   finishes, and again on page unload, so the screen never has to be
+   photographed and a run that kills the page still leaves its log behind.
+   Intermediate snapshots carry only the last 80 feed lines to keep JS heap
+   churn minimal during the exploit; terminal snapshots carry the full
+   feed. On https (GitHub Pages) it does nothing. */
+(function(){
+  if(location.protocol!=="http:")return;
+  function body(tag, tailOnly){
+    var h=window.__HOST||{}, jb=h.jb||{}, feed=h.feed||[], lines=[];
+    var from = tailOnly ? Math.max(0, feed.length - 80) : 0;
+    for(var i=from;i<feed.length;i++){
+      var f=feed[i];
+      lines.push("["+f.ts+"] "+f.k+" "+f.t);
+    }
+    var sr=window.__SR||null;
+    return {tag:tag,build:window.__BUILD||null,
+      model:(window.__PS4_MODEL&&window.__PS4_MODEL.id)||null,
+      state:jb.state||null,step:jb.step||0,err:jb.err||null,
+      report:window.__TEST_REPORT||null,
+      sr:sr?{VERDICT:sr.VERDICT,SAFE:sr.SAFE,EXC:sr.EXC}:null,
+      feed:lines.join("\n")};
+  }
+  function post(tag,sync,tailOnly){
+    try{
+      var x=new XMLHttpRequest();
+      x.open("POST","/logsave",!sync);
+      x.setRequestHeader("Content-Type","application/json");
+      x.send(JSON.stringify(body(tag,tailOnly)));
+    }catch(e){}
+  }
+  var lastKey="";
+  setInterval(function(){
+    var jb=window.__HOST&&window.__HOST.jb;
+    if(!jb)return;
+    var key=String(jb.state||"")+"/"+(jb.step||0);
+    if(key===lastKey)return;
+    lastKey=key;
+    if(jb.state==="failed"||jb.state==="done")post(jb.state,false,false);
+    else if(jb.state==="running")post("step"+jb.step,false,true);
+  },1000);
+  window.addEventListener("beforeunload",function(){ post("unload",true,false); });
+  window.addEventListener("error",function(ev){
+    try{
+      var x=new XMLHttpRequest();
+      x.open("POST","/logsave",true);
+      x.setRequestHeader("Content-Type","application/json");
+      var b=body("pageerror: "+((ev&&ev.message)||"?")+" @"+((ev&&ev.filename)||"?")+":"+((ev&&ev.lineno)||"?"),false);
+      x.send(JSON.stringify(b));
     }catch(e){}
   });
 })();
