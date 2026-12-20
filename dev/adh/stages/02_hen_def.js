@@ -1,5 +1,6 @@
 /* ADH TEST PAGE: allowlist gates re-measured for arab_diamond_hen.bin.
-   Only identity gates remain (size, jmp head, entry, chunks, sum). */
+   Only identity gates remain (size, jmp head, entry, chunks, sum).
+   The RWX mapping is sized from the payload, not a fixed 2 MiB. */
 (function () {
   // ===================================================================
   // H4 -- the 14.04 HEN loader for the zrm page.
@@ -52,7 +53,7 @@
   //
   // NOTHING IS LAUNCHED HERE. H4.go() is a separate call.
   // ===================================================================
-  var H = { bin: null, map: null, fd: -1, size: 0x200000, done: 0,
+  var H = { bin: null, map: null, fd: -1, size: 0, done: 0,
             ready: false, started: false, entry: 0, chunks: 0 };
   window.H4 = H;
 
@@ -92,14 +93,27 @@
                    a.push(s.charCodeAt(i) & 0xff); return a; }
 
   H.load = function () {
-    var x = new XMLHttpRequest();
-    x.open("GET", URL4 + "?v=" + (+new Date()), false);
-    x.overrideMimeType("text/plain; charset=x-user-defined");
-    x.send(null);
-    var t = x.responseText, n = t.length;
-    var b = new Uint8Array(n);
-    for (var i = 0; i < n; i++) b[i] = t.charCodeAt(i) & 0xff;
+    /* Reuse the ArrayBuffer view index.html already preloaded instead of
+       fetching the payload a second time as TEXT: responseText keeps a
+       whole second copy (2 bytes per char in WebKit) alive next to the
+       Uint8Array, which is what runs a PS4 out of memory on big payloads. */
+    var b = null, pre = window.__H4_PAYLOAD;
+    if (pre && pre.bytes && pre.bytes.length && pre.url === URL4) {
+      b = pre.bytes; window.__H4_PAYLOAD = null;
+    } else {
+      var x = new XMLHttpRequest();
+      x.open("GET", URL4 + "?v=" + (+new Date()), false);
+      x.responseType = "arraybuffer";
+      x.send(null);
+      if (!x.response) return "payload fetch failed: no response";
+      b = new Uint8Array(x.response);
+    }
+    var n = b.length;
     H.bin = b;
+    H.size = ((n + 0x4000 + 0x3fff) & ~0x3fff) >>> 0;
+    if (n < 1 || H.size < n || H.size > 0x8000000)
+      return "payload size " + n + " cannot be mapped (H.size 0x"
+        + H.size.toString(16) + ")";
     var rel = (b[1] | (b[2] << 8) | (b[3] << 16) | (b[4] << 24)) | 0;
     H.entry = (5 + rel) >>> 0;
     H.chunks = Math.ceil(n / CH);
@@ -136,6 +150,8 @@
     if (!H.bin) return "run H4.load() first";
     if (H.map) return "already mapped at " + H.map;
     if (!H.gatesPassed) return "the allowlist did not pass -- refusing to map";
+    if (!H.size || H.bin.length > H.size)
+      return "mapping is smaller than the payload -- refusing";
     // jitshm_create (533) answers EPERM at uid 1 -- MEASURED this boot, this
     // process: rc -1 errno 1. Also MEASURED this boot, same process:
     //   mmap(0, 0x4000, RWX, MAP_ANON|MAP_PRIVATE, -1, 0) -> 0x2007fc000 errno 0
@@ -222,6 +238,7 @@
     var head = ""; for (var h = 0; h < 6; h++)
       head += hx2(p.read1(H.map.add32(h)) & 0xff);
     H.ready = (bad === 0 && nz === 0 && H.done === b.length);
+    if (H.ready) H.bin = null; /* RWX copy verified: drop the JS copy */
     L("CHECK", "compared " + b.length + " bytes: mismatch " + bad
       + (first >= 0 ? (" first 0x" + first.toString(16)) : "")
       + ", BSS non-zero " + nz + ", head " + head
