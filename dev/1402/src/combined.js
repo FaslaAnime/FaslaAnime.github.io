@@ -106,7 +106,7 @@
     const payload = selectedPayload();
     const label =
       payload === 'adh'
-        ? 'Daimond HEN'
+        ? 'DiamondX HEN'
         : payload === 'goldhen'
           ? 'GoldHEN'
           : payload === 'hen'
@@ -447,7 +447,7 @@
     const payload = selectedPayload();
 
     if (payload === 'adh') {
-      params.set('payload', 'arab_diamond_hen.bin');
+      params.set('payload', 'diamondx_hen.bin');
       params.delete('mode');
     } else if (payload === 'goldhen') {
       params.set('payload', 'goldhen.bin');
@@ -642,7 +642,7 @@
       setStatus('Running kernel exploit...', 'running');
 
       const payload_choice = selectedPayload();
-      if (payload_choice === 'adh') prefetch('arab_diamond_hen.bin');
+      if (payload_choice === 'adh') prefetch('diamondx_hen.bin');
       else if (payload_choice === 'goldhen') prefetch('goldhen.bin');
       else if (payload_choice === 'hen') prefetch('hen.bin');
       prefetch('patchset-' + version.key.replace('.', '') + '.bin');
@@ -710,7 +710,7 @@
 
       if (iface.payload) {
         const p = selectedPayload();
-        const label = p === 'hen' ? 'ps4-hen' : p === 'adh' ? 'Daimond HEN' : 'GoldHEN';
+        const label = p === 'hen' ? 'ps4-hen' : p === 'adh' ? 'DiamondX HEN' : 'GoldHEN';
         setStep('payload', 'done');
         setStatus(`${label} started.`, 'done');
       } else {
