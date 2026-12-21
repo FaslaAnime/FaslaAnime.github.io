@@ -32,28 +32,36 @@
 </div>
 <script>
 (function () {
-  if (!sessionStorage.getItem("payload_path"))
-    sessionStorage.setItem("payload_path", "payload.bin");
-  // WebKitty: 5 = lapse (11-12.02), 6 = netctrl (12.50-13.00)
-  var chain = localStorage.getItem("exploitChain");
+  // Always this folder's blob: an inherited path would resolve here and 404.
+  sessionStorage.setItem("payload_path", "payload.bin");
+  // WebKitty: 5 = lapse (11-12.02), 6 = netctrl (12.50-13.00). Always write
+  // it: a choice left over from another firmware picks the wrong kernel chain.
   var ua = navigator.userAgent || "";
   var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(ua);
   var fw = 0;
   if (m) {
-    var ms = parseInt(m[2], 16).toString(16);
-    if (ms.length < 2) ms = "0" + ms;
-    fw = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    var major = parseInt(m[1], 10);
+    var dec = major * 100 + parseInt(m[2], 10);
+    var hex = major * 100 + parseInt(m[2], 16);
+    // Hex-form user agents are common; keep whichever reading is a real PS4
+    // firmware number.
+    fw = (dec >= 1100 && dec <= 1300) ? dec : (hex >= 1100 && hex <= 1300 ? hex : dec);
   }
-  if (chain == null) {
-    chain = (fw >= 1250 && fw <= 1300) ? "6" : "5";
-    localStorage.setItem("exploitChain", chain);
-  }
+  var chain = (fw >= 1250 && fw <= 1300) ? "6" : "5";
+  localStorage.setItem("exploitChain", chain);
+  var stateEl = document.getElementById("state");
+  window.jailbreakSuccess = function () {
+    if (stateEl) stateEl.textContent = "ALL DONE. You can close the browser now.";
+  };
+  window.jailbreakFail = function (text) {
+    if (stateEl) stateEl.textContent = text || "FAILED -- see log";
+  };
   var src = (chain === "6") ? "chain_poops.js" : "chain_lapse.js";
-  document.getElementById("state").textContent = "loading " + src + "...";
+  stateEl.textContent = "loading " + src + "...";
   var s = document.createElement("script");
   s.type = "module";
   s.src = src;
-  s.onerror = function () { document.getElementById("state").textContent = "failed to load " + src; };
+  s.onerror = function () { stateEl.textContent = "failed to load " + src; };
   document.head.appendChild(s);
 })();
 </script>

@@ -21,7 +21,10 @@ const logger = {
         this.console = document.getElementById("console");
       }
       if (this.console) {
-        this.console.append(`${msg}\n`);
+        // Some PS4 WebKit builds have no Element.append(), and a throw here
+        // would end the chain on its first log line.
+        if (this.console.append) this.console.append(`${msg}\n`);
+        else this.console.appendChild(document.createTextNode(`${msg}\n`));
         this.console.scrollTop = this.console.scrollHeight;
       }
 

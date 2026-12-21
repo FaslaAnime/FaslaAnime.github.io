@@ -32,19 +32,18 @@
 </div>
 <script>
 (function () {
-  // Default: Lapse (WebKitty chain id 4). Netctrl = 3.
-  if (localStorage.getItem("exploitChain") == null)
-    localStorage.setItem("exploitChain", "4");
-  if (!sessionStorage.getItem("payload_path"))
-    sessionStorage.setItem("payload_path", "payload.bin");
+  // Always write the chain id: a value left over from another firmware can
+  // select the wrong kernel chain. Default Lapse (4), Netctrl = 3.
+  var q = location.search || "";
+  localStorage.setItem("exploitChain", q.indexOf("kernel=netctrl") !== -1 ? "3" : "4");
+  // Always point at this folder's payload: a path left over from another chain
+  // would resolve against this directory and 404.
+  sessionStorage.setItem("payload_path", "payload.bin");
 
   var stateEl = document.getElementById("state");
   function setState(t) { if (stateEl) stateEl.textContent = t; }
-
-  // Manual override: ?kernel=netctrl
-  var q = location.search || "";
-  if (q.indexOf("kernel=netctrl") !== -1)
-    localStorage.setItem("exploitChain", "3");
+  var done = false;
+  window.jailbreakSuccess = function () { done = true; };
 
   setState("loading CSSFontFace...");
   var s = document.createElement("script");
@@ -53,11 +52,16 @@
     setState("running...");
     if (typeof doCssFontFaceJailbreak === "function") {
       doCssFontFaceJailbreak().then(function () {
-        setState("Jailbreak completed successfully. You can close the browser now."); try{window.close();}catch(e){}
+        if (!done) {
+          setState("stopped before the payload. Check the log and try again.");
+          return;
+        }
+        setState("Jailbreak completed successfully. You can close the browser now.");
+        try { window.close(); } catch (e) {}
       }).catch(function (e) {
         setState("failed");
         var c = document.getElementById("console");
-        if (c) c.append((e && e.message ? e.message : String(e)) + "\n");
+        if (c) c.appendChild(document.createTextNode((e && e.message ? e.message : String(e)) + "\n"));
       });
     } else {
       setState("main.js missing entry");

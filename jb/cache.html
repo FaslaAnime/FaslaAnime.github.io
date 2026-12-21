@@ -84,15 +84,29 @@ function DisplayCacheProgress() {
     }, 2500);
 }
 
+function handoff() {
+    setTimeout(function () { location.reload(); }, 200);
+}
+
 if (window.applicationCache) {
     window.applicationCache.addEventListener("progress", DLProgress, false);
     window.applicationCache.oncached = function () { DisplayCacheProgress(); };
     window.applicationCache.onupdateready = function () { DisplayCacheProgress(); };
+    window.applicationCache.onerror = function () {
+        // A bad manifest (one 404 is enough) or a server that does not send
+        // text/cache-manifest must not trap the user on this page.
+        handoff();
+    };
     // If the cache is already there (repeat visit) neither event fires -- just
     // hand off to the exploit page.
-    window.applicationCache.addEventListener("noupdate", function () {
-        setTimeout(function () { location.reload(); }, 200);
-    }, false);
+    window.applicationCache.addEventListener("noupdate", handoff, false);
+    // Belt and braces: some PS4 builds never fire either event.
+    setTimeout(function () {
+        if (!document.hidden) handoff();
+    }, 12000);
+} else {
+    // No AppCache at all: nothing to prime, go straight to the exploit page.
+    handoff();
 }
 </script>
 </head>

@@ -23,20 +23,29 @@
 <body>
 <div id="brand">
   <p id="brand-title">PS4JB</p>
-  <p id="brand-sub">PSFree + Lapse &middot; 7.00-9.60 (wired, untested here)</p>
+  <p id="brand-sub">PSFree + Lapse &middot; 9.00-9.60 (wired, untested here)</p>
 </div>
 <div id="wrap">
   <div id="state">starting...</div>
   <pre id="log"></pre>
+  <pre id="console" hidden></pre>
   <p id="foot"><a href="../../index.html">back</a> &middot; from WebKitty / PSFree (AGPL)</p>
 </div>
 <script>
 (function () {
-  if (!sessionStorage.getItem("payload_path"))
-    sessionStorage.setItem("payload_path", "payload.bin");
+  // Always this folder's blob: an inherited path would resolve here and 404.
+  sessionStorage.setItem("payload_path", "payload.bin");
   window.log = function (msg) {
     var el = document.getElementById("log");
-    if (el) el.append(String(msg) + "\n");
+    if (el && el.appendChild) el.appendChild(document.createTextNode(String(msg) + "\n"));
+  };
+  // bundle.js overwrites window.log with a version that writes to #console,
+  // which is why that element exists above even though it stays hidden.
+  var done = false;
+  window.jailbreakSuccess = function () {
+    done = true;
+    document.getElementById("state").textContent =
+      "Jailbreak completed successfully. You can close the browser now.";
   };
   document.getElementById("state").textContent = "loading bundle...";
   var s = document.createElement("script");
@@ -45,7 +54,14 @@
     document.getElementById("state").textContent = "running...";
     if (typeof doJailBreak === "function") {
       Promise.resolve(doJailBreak()).then(function () {
-        document.getElementById("state").textContent = "Jailbreak completed successfully. You can close the browser now."; try{window.close();}catch(e){}
+        // doJailBreak returns early at every failed stage without throwing,
+        // so only the success hook may claim a jailbreak.
+        if (!done) {
+          document.getElementById("state").textContent =
+            "stopped before the payload. Check the log and try again.";
+          return;
+        }
+        try { window.close(); } catch (e) {}
       }).catch(function (e) {
         document.getElementById("state").textContent = "failed";
         window.log(e && e.message ? e.message : e);

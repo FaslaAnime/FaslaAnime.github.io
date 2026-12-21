@@ -349,21 +349,28 @@
     var parts = q.split("&");
     for (var i = 0; i < parts.length; i++) {
       var kv = parts[i].split("=");
-      if (decodeURIComponent(kv[0]) === name) {
-        return kv.length > 1 ? decodeURIComponent(kv[1]) : "";
+      var k;
+      try { k = decodeURIComponent(kv[0]); } catch (e0) { k = kv[0]; }
+      if (k === name) {
+        if (kv.length < 2) return "";
+        try { return decodeURIComponent(kv[1]); } catch (e1) { return kv[1]; }
       }
     }
     return null;
   }
 
   var ROUTES = [
+    { min: 450, max: 507, target: "../dev/bpf/index.html", label: "BPF Double Free", proven: false },
     { min: 600, max: 669, target: "chains/cssfontface/index.html", label: "CSSFontFace+Lapse", proven: false },
     { min: 670, max: 672, target: "chains/badhoist/index.html", label: "BadHoist", proven: false },
+    { min: 900, max: 960, target: "chains/psfree-lapse/index.html", label: "PSFree+Lapse", proven: false,
+      only: { 900: 1, 903: 1, 904: 1, 950: 1, 951: 1, 960: 1 } },
     { min: 700, max: 1102, target: "chains/cssfontface/index.html", label: "CSSFontFace+Lapse", proven: false },
     { min: 1103, max: 1202, target: "chains/slopkit/index.html", label: "Slopkit Lapse", proven: false },
     { min: 1250, max: 1300, target: "chains/slopkit/index.html", label: "Slopkit Netctrl", proven: false },
     { min: 1302, max: 1352, target: "same", label: "Slopkit Relapse", proven: true,
-      only: { 1302: 1, 1304: 1, 1350: 1, 1352: 1 } }
+      only: { 1302: 1, 1304: 1, 1350: 1, 1352: 1 } },
+    { min: 1400, max: 1400, target: "../dev/ag/index.html", label: "Afterglow", proven: false }
   ];
 
   var ua = navigator.userAgent || "";
@@ -384,15 +391,32 @@
   }
 
   var key = null, fwnum = null;
-  var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(ua);
+  var m = /PlayStation\s+4[\/ ](\d+)\.([0-9a-fA-F]+)/.exec(ua);
   if (m) {
-    var ms = parseInt(m[2], 16).toString(16);
-    if (ms.length < 2) ms = "0" + ms;
-    key = m[1] + "." + ms;
-    fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    var major = parseInt(m[1], 10);
+    var decMinor = parseInt(m[2], 10);
+    var dec = major * 100 + decMinor;
+    var hexMinor = parseInt(m[2], 16);
+    var hex = major * 100 + hexMinor;
+    // Decimal first; if that number has no route and the hex reading does, the
+    // console reported its minor in hex (13.34 -> 13.52).
+    if (pickRoute(dec) || !pickRoute(hex)) {
+      fwnum = dec;
+      key = major + "." + (decMinor < 10 ? "0" + decMinor : String(decMinor));
+    } else {
+      fwnum = hex;
+      key = major + "." + (hexMinor < 10 ? "0" + hexMinor : String(hexMinor));
+    }
   }
   var fromQ = getParam("fw");
-  if (fromQ && /^\d+\.\d+$/.test(fromQ)) key = fromQ;
+  if (fromQ) {
+    var qm = /^(\d+)\.(\d+)$/.exec(fromQ);
+    if (qm) {
+      key = fromQ;
+      // The override has to move the route too, not just the label.
+      fwnum = parseInt(qm[1], 10) * 100 + parseInt(qm[2], 10);
+    }
+  }
 
   function pickRoute(n) {
     if (n === null) return null;
@@ -429,7 +453,12 @@
 
   function chainUrl(r) {
     var target = (r && r.target && r.target !== "same") ? r.target : "jb.html";
-    var q = location.search || "";
+    // Drop the incoming fw= so the resolved one below is the only copy; two
+    // copies let a stale one win in first-value-wins parsers.
+    var parts = (location.search || "").replace(/^\?/, "").split("&").filter(function (p) {
+      return p && p.split("=")[0] !== "fw";
+    });
+    var q = parts.length ? "?" + parts.join("&") : "";
     target = target + q;
     if (key) target += (target.indexOf("?") >= 0 ? "&" : "?") + "fw=" + encodeURIComponent(key);
     return target;

@@ -1,31 +1,32 @@
 CACHE MANIFEST
-# ps4jb-cache-wait-1
-# ps4jb-brand-cachehtml-1
-# rev 20261023-elapsed-time
+# ps4jb-cache rev 20261212-masry-1
+#
+# Bump the revision line above whenever any listed file changes. The browser
+# only re-downloads when this manifest itself changes -- and a broken entry
+# (a 404) cancels the whole update, so every path below must exist.
 
-index.html #59e120eb80c858682246e4e8e3eb81d069f5aa1efbc82960fb4ba9b31f4aaf06
-cache.html #f6912a66b04bee9d620d681a8a775feae7970aafbc53617d7278bb155ddbc5f8
-jb.html #f775d6ea3b30784f2b32a5a41f02b32c1a1882ecbe8cee64b4fab8f1841e2fbb
-device.js #21ead6294beae48731de77544cc132716ee55fe36a4da39d87033d0e50091f0c
-device.js?v=1 #21ead6294beae48731de77544cc132716ee55fe36a4da39d87033d0e50091f0c
-jb.js #58e4bb23f0036cc7d59187baa7ad5a0743ac5fe0eff7145b32ecce6c95727bea
-jb.js?v=40 #58e4bb23f0036cc7d59187baa7ad5a0743ac5fe0eff7145b32ecce6c95727bea
-core.js #a76c52afbc19b05d176be2059048a3c6a4fb61db084d56434cef2b17da00b2b3
-mem.js #ee5e52ea8c7ac349f3df4249e6245c6bb41aa9482081b452e629e589dead3b11
-int64.js #611da6a52da5ecf970a3718ab2a4561d3992c655c55342d066d12a9a50554f34
-ps4_offsets.js #0b5c1f201e3def91ecccf4c0e54f0c35117fd13160bb5372fd1b34bb3000bec6
-rpc_worker.js #2d030c4cc92f46f96e1e4aea0463e1cde84e7f9a2ec17411473880a0c3f4e682
-hen.bin #c05f6097dbc0707e8ec2fb5443ee507da6ac6e79c6fa8e9f78544658710efeff
-goldhen.bin #df3f27c1b35bc7c40e3a08caab948930914dc7d0301a73b68945cf6ffe40ea12
-ps4debug.bin #28829f48465d3dfdf97afc15f01edafd8802f8213c44635af6f21e0e8b48c8f6
-patches/1302.bin #76584f8a02be806816aa7987ff6f2aed3a4a7f9494c49643e32f9cb9d75ab71b
-patches/1350.bin #b9ab32fa10c272c341da97159a13818d98316b9998f3cf89d874e0b35e41cdbd
-patches/1352.bin #a4ca7dc1f31a342cd80cb3b4aee0fcd56e92685e3ce1491c34cbd656c1af562c
-core.js?v=10 #a76c52afbc19b05d176be2059048a3c6a4fb61db084d56434cef2b17da00b2b3
+CACHE:
+index.html
+cache.html
+jb.html
+device.js?v=1
+jb.js?v=40
+core.js
+core.js?v=10
+mem.js
+int64.js
+ps4_offsets.js
+rpc_worker.js
+hen.bin
+goldhen.bin
+ps4debug.bin
+patches/1200.bin
+patches/1250.bin
+patches/1302.bin
+patches/1304.bin
+patches/1350.bin
+patches/1352.bin
 
-# multi-fw phase 1
-NOTICE
-LICENSE
 chains/cssfontface/index.html
 chains/cssfontface/main.js
 chains/cssfontface/misc.js
@@ -34,20 +35,48 @@ chains/cssfontface/workers.js
 chains/cssfontface/worker.js
 chains/cssfontface/lapse.js
 chains/cssfontface/netctrl.js
+chains/cssfontface/payload.bin
 chains/cssfontface/ps4/constants.js
 chains/cssfontface/ps4/userland.js
 chains/cssfontface/ps4/kernel.js
+chains/cssfontface/ps4/patches/600.bin
+chains/cssfontface/ps4/patches/620.bin
+chains/cssfontface/ps4/patches/650.bin
+chains/cssfontface/ps4/patches/670.bin
+chains/cssfontface/ps4/patches/700.bin
+chains/cssfontface/ps4/patches/750.bin
+chains/cssfontface/ps4/patches/800.bin
+chains/cssfontface/ps4/patches/850.bin
+chains/cssfontface/ps4/patches/900.bin
+chains/cssfontface/ps4/patches/903.bin
+chains/cssfontface/ps4/patches/950.bin
+chains/cssfontface/ps4/patches/1000.bin
+chains/cssfontface/ps4/patches/1050.bin
+chains/cssfontface/ps4/patches/1100.bin
+chains/cssfontface/ps4/patches/1102.bin
+
 chains/psfree-lapse/index.html
 chains/psfree-lapse/bundle.js
+chains/psfree-lapse/payload.bin
+
 chains/slopkit/index.html
 chains/slopkit/chain_lapse.js
 chains/slopkit/chain_poops.js
+chains/slopkit/core.js
+chains/slopkit/int64.js
+chains/slopkit/mem.js
+chains/slopkit/ps4_offsets.js
+chains/slopkit/rpc_worker.js
+chains/slopkit/payload.bin
+chains/slopkit/patches/1100.bin
+chains/slopkit/patches/1150.bin
+chains/slopkit/patches/1200.bin
+chains/slopkit/patches/1250.bin
+chains/slopkit/patches/1300.bin
 
 NETWORK:
 *
 
 FALLBACK:
 index.html index.html
-jb.html jb.html
-./cache.appcache
-./index.html
+jb.html index.html
