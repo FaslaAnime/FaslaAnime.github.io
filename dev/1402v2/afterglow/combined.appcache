@@ -4,12 +4,12 @@ CACHE MANIFEST
 
 ../index.html #71c1374d883a75e59564512c2887a877
 combined.html #afb9509f5070dc8886a1f846cef69cf4
-../src/combined.js?v=41 #031923aecea18bc849e40d7df0ddb66b
+../src/combined.js?v=41 #f9a483510849925233851dab859cc2d9
 ../src/logger.js?v=27 #13750d57a0592f418aa4a7e28584ad84
 ../src/strategy.js?v=27 #d0dffd2864959b70d4a8fa0fdc3a52da
 ../src/misc.js?v=27 #2b35c0248094d6c6a060d8c741310a19
 ../src/ps4/impl.js?v=27 #5efdd751da2b2a2671a37fe5f3b67f6f
-../src/userland.js?v=40 #3d2a1ef5c27bd7f2298bc9d0e0a2c7cc
+../src/userland.js?v=40 #b119898d65382014c1e1c4735d23ab25
 ../src/afterglow_host.js?v=27 #91c2cc93bf7b790d4bc1703492e01c39
 ../src/afterglow_bridge.js?v=27 #0863c89fe1981b2237518c92e17d752c
 ../src/afterglow_fast.js #a0ecf700aa17b4584c9987ccbde9ae26

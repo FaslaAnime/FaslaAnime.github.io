@@ -114,14 +114,13 @@ const arw = {
         const crafted = new Array(0x10000);
         const spray = new Array(crafted.length - 3);
 
-        // Opt-in smaller spray: ?spraybuf=N (MiB, 1-4) lowers the peak heap the
+        // Opt-in smaller spray: ?spraybuf=N (MiB) lowers the peak heap the
         // spray reaches, which can avoid the browser's "not enough free system
-        // memory" prompt on some consoles. Default (4 MiB) is the proven size.
+        // memory" prompt on some consoles. Any value is clamped: 0 or a stale
+        // marker must never fall back to the 4 MiB default.
         let spray_len = 0x400000;
-        if (typeof globalThis.WOBKOT_SPRAY_LEN === 'number' &&
-            globalThis.WOBKOT_SPRAY_LEN >= 0x100000 &&
-            globalThis.WOBKOT_SPRAY_LEN <= 0x400000) {
-          spray_len = globalThis.WOBKOT_SPRAY_LEN;
+        if (typeof globalThis.WOBKOT_SPRAY_LEN === 'number') {
+          spray_len = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x100000), 0x400000);
         }
 
         // Keep a handle so the page can release the spray once the kernel

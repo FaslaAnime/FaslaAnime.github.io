@@ -589,8 +589,9 @@
       try {
         let downs = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
         if (!(downs >= 0)) downs = 0;
-        // Rule: max 1MB spray. Start at 1MiB, retry at 0.
-        const mb = Math.max(0, 1 - downs);
+        // Rule: max 1MB spray. Start at 1MiB and stay there: the primitive
+        // needs the two ArrayBuffers, so a smaller retry cannot work.
+        const mb = Math.max(1, 1 - downs);
         if (!(globalThis.WOBKOT_SPRAY_LEN >= 0)) {
           globalThis.WOBKOT_SPRAY_LEN = mb * 1024 * 1024;
         }
