@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
-    <title>DiamondX HEN build 2 - PS4 14.02</title>
+    <title>DiamondX HEN 1.0.0 - PS4 14.02</title>
     <style>
       *,
       *::before,
@@ -16,12 +16,14 @@
         transition: none !important;
       }
       :root {
-        --bg: #09090b;
-        --panel: #111113;
-        --border: #222226;
-        --text: #fafafa;
-        --muted: #71717a;
-        --dim: #3f3f46;
+        --bg: #04070d;
+        --panel: #08111e;
+        --border: #123a5c;
+        --text: #eaf9ff;
+        --muted: #6fa8c8;
+        --dim: #1c3a52;
+        --accent: #00d2ff;
+        --accent-deep: #0051ff;
         --ok: #6ee7a0;
         --bad: #f87171;
         --warn: #e9d58a;
@@ -29,7 +31,9 @@
         --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
       body {
-        background: var(--bg);
+        background: radial-gradient(1200px 600px at 50% -10%, rgba(0, 81, 255, 0.20), transparent 60%),
+          radial-gradient(900px 500px at 50% 110%, rgba(0, 210, 255, 0.10), transparent 60%),
+          var(--bg);
         color: var(--text);
         font-family: var(--font);
         min-height: 100vh;
@@ -60,14 +64,16 @@
         display: block;
         width: 15px;
         height: 15px;
-        border: 2px solid var(--text);
+        border: 2px solid var(--accent);
         background: transparent;
+        transform: rotate(45deg);
+        box-shadow: 0 0 8px var(--accent), 0 0 20px rgba(0, 81, 255, 0.55);
       }
       .brand-icon::after {
         content: "";
         position: absolute;
         inset: 3px;
-        background: var(--text);
+        background: linear-gradient(135deg, var(--accent), var(--accent-deep));
         animation: brand-blink 2.4s ease-in-out infinite;
       }
       @keyframes brand-blink {
@@ -674,7 +680,7 @@
       <span><a href="https://github.com/odiecay/pwn">source</a></span>
     </footer>
 
-    <script src="../src/combined.js?v=41" defer></script>
+    <script src="../src/combined.js?v=46" defer></script>
   </body>
 </html>
 

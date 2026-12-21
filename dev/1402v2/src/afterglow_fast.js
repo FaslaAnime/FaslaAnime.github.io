@@ -1230,8 +1230,8 @@ async function loadEnabler(url, k, kbase, room) {
     say("[e] " + blob.length + " bytes -- composite image, patch chain path");
     return loadGoldhen(url, k, kbase, room, blob);
   }
-  if (blob.length && blob[0] === 0xe9) {
-    say("[e] " + blob.length + " bytes, leading jmp -- raw payload path");
+  if (blob.length && (blob[0] === 0xe9 || blob[0] === 0x55)) {
+    say("[e] " + blob.length + " bytes, raw payload -- raw payload path");
     // Here too: GoldHEN expects to find its patches in place.
     if (!(await runPatchSet(room))) return false;
     return loadPayload(url, blob);
@@ -1259,8 +1259,8 @@ async function loadPayload(url, preloaded) {
   }
 
   if (!blob.length) { say("[p] " + url + " is empty"); return false; }
-  if (blob[0] !== 0xe9) {
-    say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");
+  if (blob[0] !== 0xe9 && blob[0] !== 0x55) {
+    say("[p] " + url + " is not a raw payload -- refusing");
     return false;
   }
 

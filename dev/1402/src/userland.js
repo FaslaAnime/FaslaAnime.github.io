@@ -118,9 +118,10 @@ const arw = {
         // spray reaches, which can avoid the browser's "not enough free system
         // memory" prompt on some consoles. Any value is clamped: 0 or a stale
         // marker must never fall back to the 4 MiB default.
-        let spray_len = 0x400000;
+        // DiamondX: hard 1 MiB cap (HEN_ARCHITECTURE_AND_RULES.md memory budget).
+        let spray_len = 0x100000;
         if (typeof globalThis.WOBKOT_SPRAY_LEN === 'number') {
-          spray_len = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x100000), 0x400000);
+          spray_len = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x100000), 0x100000);
         }
 
         // Keep a handle so the page can release the spray once the kernel
@@ -215,9 +216,10 @@ const arw = {
         // The fast path may start smaller to avoid the PS4 "not enough free system
         // memory" prompt. If the groom misses with a reduced spray, retry once at
         // 2 MiB (safer than 4 MiB on 14.02) before surfacing the failure.
-        const retry_len = (typeof globalThis.WOBKOT_SPRAY_LEN === 'number' && globalThis.WOBKOT_SPRAY_LEN < 0x200000)
-          ? 0x200000 : 0x400000;
-        logger.warn(`fakeobj failed (${err.message}); retrying once with ${retry_len >> 20} MiB spray`);
+        // DiamondX hard cap is 1 MiB, so the retry keeps the same size instead
+        // of jumping back to 2 or 4 MiB.
+        const retry_len = 0x100000;
+        logger.warn(`fakeobj failed (${err.message}); retrying once within the 1 MiB cap`);
         globalThis.WOBKOT_SPRAY_LEN = retry_len;
         fake = fakeobj(fake_addr);
       }

@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '27';
+  const BUILD = '32';
 
   const state = {
     busy: false,
@@ -529,14 +529,14 @@
       // Keep the proven load order. Wobkot's primitive is heap-sensitive, and
       // this is the sequence that completed on 14.02. The heavy Afterglow
       // module is loaded only after the primitive and validation are done.
-      await loadScript('../src/logger.js');
+      await loadScript('../src/logger.js?v=' + BUILD);
       logger.init();
       logger.bufferOnly = true;
       install_error_handlers();
 
-      await loadScript('../src/strategy.js');
-      await loadScript('../src/misc.js');
-      await loadScript('../src/ps4/impl.js');
+      await loadScript('../src/strategy.js?v=' + BUILD);
+      await loadScript('../src/misc.js?v=' + BUILD);
+      await loadScript('../src/ps4/impl.js?v=' + BUILD);
       const sprayMode = query().get('spray');
       globalThis.WOBKOT_FAST_SPRAY = sprayMode !== 'original' && sprayMode !== 'stable';
       const sprayBuf = query().get('spraybuf');
@@ -546,8 +546,8 @@
       } else {
         globalThis.WOBKOT_SPRAY_LEN = undefined;
       }
-      await loadScript('../src/userland.js');
-      await loadScript('../src/afterglow_host.js');
+      await loadScript('../src/userland.js?v=' + BUILD);
+      await loadScript('../src/afterglow_host.js?v=' + BUILD);
       markPhase('load');
 
       try {
