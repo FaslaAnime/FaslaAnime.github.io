@@ -106,7 +106,7 @@
     const payload = selectedPayload();
     const label =
       payload === 'adh'
-        ? 'Arab Diamond HEN'
+        ? 'Daimond HEN'
         : payload === 'goldhen'
           ? 'GoldHEN'
           : payload === 'hen'
@@ -703,7 +703,7 @@
 
       if (iface.payload) {
         const p = selectedPayload();
-        const label = p === 'hen' ? 'ps4-hen' : p === 'adh' ? 'Arab Diamond HEN' : 'GoldHEN';
+        const label = p === 'hen' ? 'ps4-hen' : p === 'adh' ? 'Daimond HEN' : 'GoldHEN';
         setStep('payload', 'done');
         setStatus(`${label} started.`, 'done');
       } else {
