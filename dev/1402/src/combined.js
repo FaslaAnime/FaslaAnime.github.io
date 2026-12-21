@@ -582,15 +582,14 @@
       setHint('If the browser warns about memory, press OK. It may reload and start again.');
       showBanner('memnotice', true);
 
-      // Self-tuning spray: the first attempt uses 3 MiB buffers to stay under
-      // the browser's heap limit (avoiding the system-memory prompt). If the
-      // browser reloads mid-spray (the memory error), this marker survives the
-      // reload and the retry shrinks one MiB at a time. If the groom misses,
-      // userland.js retries once at the proven 4 MiB on its own.
+      // Self-tuning spray: start at 2 MiB to reduce memory pressure on 14.02.
+      // If the browser reloads mid-spray (memory error), this marker survives the
+      // reload and the retry shrinks one MiB at a time. You can force a size with
+      // ?spraybuf=1 (safest) .. ?spraybuf=4.
       try {
         let downs = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
         if (!(downs >= 0)) downs = 0;
-        const mb = Math.max(1, 3 - downs);
+        const mb = Math.max(1, 2 - downs);
         if (!(globalThis.WOBKOT_SPRAY_LEN >= 0x100000)) {
           globalThis.WOBKOT_SPRAY_LEN = mb * 1024 * 1024;
         }
