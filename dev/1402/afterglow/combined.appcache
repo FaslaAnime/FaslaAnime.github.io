@@ -3,13 +3,13 @@
 # 2026-12-20T20:29:57Z
 
 ../index.html #d651ccfa1a6d1bab159069d04b8bcb2b
-combined.html #f698d6a2fd90b10d2fcfa01743c90314
-../src/combined.js?v=28 #10d41aed178b2b344ce229e3ddfffec7
+combined.html #385be105a13bd1ae029cb6106b1086a0
+../src/combined.js?v=29 #d035ddae80d1bba3273742de6192e7e4
 ../src/logger.js?v=27 #13750d57a0592f418aa4a7e28584ad84
 ../src/strategy.js?v=27 #d0dffd2864959b70d4a8fa0fdc3a52da
 ../src/misc.js?v=27 #2b35c0248094d6c6a060d8c741310a19
 ../src/ps4/impl.js?v=27 #5efdd751da2b2a2671a37fe5f3b67f6f
-../src/userland.js?v=27 #3804fd0e15dc0a7fddd100e8e2c67eb4
+../src/userland.js?v=28 #7ff2823d782cc4d832bbc9c455494a60
 ../src/afterglow_host.js?v=27 #91c2cc93bf7b790d4bc1703492e01c39
 ../src/afterglow_bridge.js?v=27 #0863c89fe1981b2237518c92e17d752c
 ../src/afterglow_fast.js #a0ecf700aa17b4584c9987ccbde9ae26

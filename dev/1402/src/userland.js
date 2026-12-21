@@ -198,11 +198,13 @@ const arw = {
       try {
         fake = fakeobj(fake_addr);
       } catch (err) {
-        // The fast path starts with a smaller spray to stay under the
-        // browser's heap limit; if the groom misses with it, retry once at
-        // the proven 4 MiB size before surfacing the failure.
-        logger.warn(`fakeobj failed (${err.message}); retrying once with 4 MiB spray`);
-        globalThis.WOBKOT_SPRAY_LEN = 0x400000;
+        // The fast path may start smaller to avoid the PS4 "not enough free system
+        // memory" prompt. If the groom misses with a reduced spray, retry once at
+        // 2 MiB (safer than 4 MiB on 14.02) before surfacing the failure.
+        const retry_len = (typeof globalThis.WOBKOT_SPRAY_LEN === 'number' && globalThis.WOBKOT_SPRAY_LEN < 0x200000)
+          ? 0x200000 : 0x400000;
+        logger.warn(`fakeobj failed (${err.message}); retrying once with ${retry_len >> 20} MiB spray`);
+        globalThis.WOBKOT_SPRAY_LEN = retry_len;
         fake = fakeobj(fake_addr);
       }
       const dummy = new Uint32Array(7);

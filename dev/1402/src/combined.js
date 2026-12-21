@@ -1,4 +1,4 @@
-// Fast path: Wobkot's WebKit primitive + Afterglow's kernel exploit.
+﻿// Fast path: Wobkot's WebKit primitive + Afterglow's kernel exploit.
 //
 // The page is meant to run as soon as it is reached from the hub: the hub
 // passes ?run=1, the referrer guard arms it, and run() starts on DOM ready.
@@ -316,7 +316,7 @@
         parts.push(name + ' ' + phases[name].toFixed(1));
       }
     }
-    return parts.join(' · ');
+    return parts.join(' آ· ');
   }
 
   function renderHistory() {
@@ -702,7 +702,8 @@
       setStep('kernel', 'done');
 
       if (iface.payload) {
-        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';
+        const p = selectedPayload();
+        const label = p === 'hen' ? 'ps4-hen' : p === 'adh' ? 'Arab Diamond HEN' : 'GoldHEN';
         setStep('payload', 'done');
         setStatus(`${label} started.`, 'done');
       } else {
