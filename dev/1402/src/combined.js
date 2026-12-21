@@ -589,11 +589,12 @@
       try {
         let downs = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
         if (!(downs >= 0)) downs = 0;
-        // 14.02 OOM fix: start at 1MiB, then 0 on retry.
-      const mb = Math.max(0, 1 - downs);
-        if (!(globalThis.WOBKOT_SPRAY_LEN >= 0x100000)) {
+        // Rule: max 1MB spray. Start at 1MiB, retry at 0.
+        const mb = Math.max(0, 1 - downs);
+        if (!(globalThis.WOBKOT_SPRAY_LEN >= 0)) {
           globalThis.WOBKOT_SPRAY_LEN = mb * 1024 * 1024;
         }
+        globalThis.WOBKOT_SPRAY_LEN = Math.min(globalThis.WOBKOT_SPRAY_LEN, 1024 * 1024);
         sessionStorage.setItem(SPRAY_KEY, String(downs + 1));
         logger.debug(`[spray] buffers ${globalThis.WOBKOT_SPRAY_LEN >> 20} MiB (retry ${downs})`);
       } catch (err) {
