@@ -139,8 +139,10 @@ const arw = {
 
         let i = 0;
         spray[i++] = 1n;
-        spray[i++] = new ArrayBuffer(spray_len);
-        spray[i++] = new ArrayBuffer(spray_len);
+        if (spray_len > 0) {
+          spray[i++] = new ArrayBuffer(spray_len);
+          spray[i++] = new ArrayBuffer(spray_len);
+        }
         for (; i < spray.length; i++) {
           spray[i] = {};
         }

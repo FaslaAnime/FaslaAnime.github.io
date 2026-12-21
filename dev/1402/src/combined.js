@@ -589,7 +589,8 @@
       try {
         let downs = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
         if (!(downs >= 0)) downs = 0;
-        const mb = 1;
+        // 14.02 OOM fix: start at 1MiB, then 0 on retry.
+      const mb = Math.max(0, 1 - downs);
         if (!(globalThis.WOBKOT_SPRAY_LEN >= 0x100000)) {
           globalThis.WOBKOT_SPRAY_LEN = mb * 1024 * 1024;
         }
@@ -601,6 +602,8 @@
 
       arw.init();
       afterglow_check_arw();
+      // حرر spray مبكراً لتقليل ضغط الذاكرة على 14.02
+      try { if (globalThis.freeWobkotSpray) globalThis.freeWobkotSpray(); } catch (err) {}
       markPhase('browser');
       setHint('');
       setStep('webkit', 'done');
