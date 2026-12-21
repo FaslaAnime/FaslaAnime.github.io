@@ -124,6 +124,19 @@ const arw = {
           spray_len = globalThis.WOBKOT_SPRAY_LEN;
         }
 
+        // Keep a handle so the page can release the spray once the kernel
+        // stage is done. On PS4 14.02 holding these buffers until the browser
+        // closes is what produces the "not enough free system memory" dialog.
+        globalThis.__wobkot_spray = spray;
+        globalThis.freeWobkotSpray = function () {
+          try {
+            if (globalThis.__wobkot_spray) {
+              globalThis.__wobkot_spray.length = 0;
+              globalThis.__wobkot_spray = null;
+            }
+          } catch (err) {}
+        };
+
         let i = 0;
         spray[i++] = 1n;
         spray[i++] = new ArrayBuffer(spray_len);

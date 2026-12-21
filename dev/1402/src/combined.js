@@ -589,7 +589,7 @@
       try {
         let downs = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
         if (!(downs >= 0)) downs = 0;
-        const mb = Math.max(1, 2 - downs);
+        const mb = 1;
         if (!(globalThis.WOBKOT_SPRAY_LEN >= 0x100000)) {
           globalThis.WOBKOT_SPRAY_LEN = mb * 1024 * 1024;
         }
@@ -698,6 +698,9 @@
 
       state.done = true;
       finishTimer();
+      // Release the WebKit spray now: the kernel stage no longer needs it,
+      // and leaving it allocated makes the browser OOM when the user exits.
+      try { if (globalThis.freeWobkotSpray) globalThis.freeWobkotSpray(); } catch (err) {}
       markPhase('kernel');
       setStep('kernel', 'done');
 
