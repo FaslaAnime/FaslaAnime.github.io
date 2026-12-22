@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '34';
+  const BUILD = '35';
 
   const state = {
     busy: false,
@@ -642,10 +642,9 @@
       setStep('kernel', 'active');
       setStatus('Running kernel exploit...', 'running');
 
-      const payload_choice = selectedPayload();
-      if (payload_choice === 'adh') prefetch('diamondx_hen.bin');
-      else if (payload_choice === 'goldhen') prefetch('goldhen.bin');
-      else if (payload_choice === 'hen') prefetch('hen.bin');
+      // DiamondX: no payload prefetch here. The enabler fetch already reads
+      // the payload into the buffer it uses, and warming it as a Blob first
+      // kept a second 550 KB copy alive during the kernel stage.
       prefetch('patchset-' + version.key.replace('.', '') + '.bin');
 
       await loadScript('../src/afterglow_bridge.js', 'module');
