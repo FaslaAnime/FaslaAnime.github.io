@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '41';
+  const BUILD = '42';
 
   const state = {
     busy: false,
@@ -505,6 +505,15 @@
 
   async function run() {
     if (state.busy || state.done) return;
+
+    // DiamondX: never activate from a stale cache. If an updated offline
+    // cache has finished downloading, swap it in and reload so this run
+    // uses the newest page and payload instead of the previous build.
+    if (window.applicationCache && window.applicationCache.status === 4) {
+      try { window.applicationCache.swapCache(); } catch (e) {}
+      location.reload();
+      return;
+    }
 
     state.busy = true;
     state.tapToStart = false;
