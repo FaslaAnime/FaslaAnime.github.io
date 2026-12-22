@@ -1,9 +1,40 @@
 {
   "items": [
     {
-      "name": "Mono Plugin (مثال)",
+      "name": "Mono Loader",
       "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_mono.prx",
-      "kind": "plugin"
+      "kind": "plugin",
+      "description": "يشغّل إضافات Mono داخل واجهة الجهاز (ShellUI)"
+    },
+    {
+      "name": "Plugin Loader",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_loader.prx",
+      "kind": "plugin",
+      "description": "المحمّل الأساسي الذي يبدأ باقي الإضافات"
+    },
+    {
+      "name": "Boot Loader",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_bootloader.prx",
+      "kind": "plugin",
+      "description": "يحمّل الإضافات تلقائيًا عند إقلاع التعديلة"
+    },
+    {
+      "name": "Plugin Server",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_server.prx",
+      "kind": "plugin",
+      "description": "خادم التحكم في إعدادات الإضافات"
+    },
+    {
+      "name": "ShellCore Patch",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_shellcore.prx",
+      "kind": "plugin",
+      "description": "باتشات إضافية لواجهة ShellCore"
+    },
+    {
+      "name": "Example Plugin",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_example.prx",
+      "kind": "plugin",
+      "description": "إضافة تجريبية للتعلم والتطوير"
     }
   ]
 }
