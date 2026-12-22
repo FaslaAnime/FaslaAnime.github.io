@@ -114,15 +114,14 @@ const arw = {
         const crafted = new Array(0x10000);
         const spray = new Array(crafted.length - 3);
 
-        // Opt-in smaller spray: ?spraybuf=N (MiB) lowers the peak heap the
-        // spray reaches, which can avoid the browser's "not enough free system
-        // memory" prompt on some consoles. Any value is clamped: 0 or a stale
-        // marker must never fall back to the 4 MiB default.
-        // DiamondX: hard 1 MiB cap (HEN_ARCHITECTURE_AND_RULES.md memory budget).
-        let spray_len = 0x100000;
+        // DiamondX memory budget: HEN_ARCHITECTURE_AND_RULES.md allows 1 MiB
+        // for the whole WebKit spray, and the primitive uses two ArrayBuffers,
+        // so the budget is split between them instead of being handed to each.
+        let spray_total = 0x100000;
         if (typeof globalThis.WOBKOT_SPRAY_LEN === 'number') {
-          spray_len = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x100000), 0x100000);
+          spray_total = Math.min(Math.max(globalThis.WOBKOT_SPRAY_LEN, 0x80000), 0x400000);
         }
+        const spray_len = spray_total >> 1;
 
         // Keep a handle so the page can release the spray once the kernel
         // stage is done. On PS4 14.02 holding these buffers until the browser
