@@ -143,8 +143,9 @@ const arw = {
           spray[i++] = new ArrayBuffer(spray_len);
           spray[i++] = new ArrayBuffer(spray_len);
         }
+        const filler = {};
         for (; i < spray.length; i++) {
-          spray[i] = {};
+          spray[i] = filler;
         }
 
         crafted[0] = spray;
