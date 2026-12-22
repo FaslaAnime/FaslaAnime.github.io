@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '40';
+  const BUILD = '41';
 
   const state = {
     busy: false,
@@ -644,7 +644,7 @@
       // already reads the payload into the buffer it uses, and warming it as
       // a Blob first kept a second 550 KB copy alive during the kernel stage.
 
-      await loadScript('../src/afterglow_bridge.js', 'module');
+      await loadScript('../src/afterglow_bridge.js?v=' + BUILD, 'module');
 
       state.ctx = make_afterglow_ctx({
         fw: version.key,

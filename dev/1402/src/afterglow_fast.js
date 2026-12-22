@@ -1157,7 +1157,12 @@ async function fetchBytes(url, tag, ms) {
       ctl = new AbortController();
       timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms);
     }
-    const r = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+    // Post-kernel fetch only: loadEnabler runs after the jailbreak, with
+    // the host spray already freed, and the default cache mode lets the
+    // browser serve the payload from the offline AppCache with no network.
+    const init = { cache: "default" };
+    if (ctl) init.signal = ctl.signal;
+    const r = await fetch(url, init);
     if (!r.ok) { say("[" + tag + "] " + url + " HTTP " + r.status); return null; }
     return new Uint8Array(await r.arrayBuffer());
   } catch (e) {
@@ -1195,7 +1200,7 @@ async function runPatchSet(room) {
     /* One set per firmware. The blob writes fixed kernel addresses -- 57 of
        them on 14.00 -- so the wrong one does not merely fail, it writes into
        a kernel that has those addresses somewhere else. */
-    const r2 = await fetch("patchset-" + FW_KEY.replace(".", "") + ".bin");
+    const r2 = await fetch("patchset-" + FW_KEY.replace(".", "") + ".bin", { cache: "default" });
     if (r2.ok) pset = new Uint8Array(await r2.arrayBuffer());
   } catch (e) {}
   if (!pset || !pset.length) {

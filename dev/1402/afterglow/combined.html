@@ -614,6 +614,10 @@
           if the browser warns about system memory, press <b>ok</b> &mdash;
           the page may reload and continue on its own.
         </div>
+        <div id="offlinebar" class="banner" style="display: none">
+          <span id="offline-text">جاري حفظ التعديلة أوفلاين...</span>
+          <div class="progress-track"><div id="offline-fill" class="progress-fill" style="width: 0%"></div></div>
+        </div>
 
         <div class="actions">
           <button id="retry" class="btn" type="button" style="display: none">reload and retry</button>
@@ -680,7 +684,41 @@
       <span><a href="https://github.com/odiecay/pwn">source</a></span>
     </footer>
 
-    <script src="../src/combined.js?v=55" defer></script>
+    <script>
+    // DiamondX offline cache progress: watch AppCache events and tell the
+    // user when this page (and the payload it fetches after the kernel
+    // stage) is saved on the internal drive and works without network.
+    (function () {
+      var ac = window.applicationCache;
+      if (!ac || typeof ac.addEventListener !== 'function') return;
+      var bar = document.getElementById('offlinebar');
+      var text = document.getElementById('offline-text');
+      var fill = document.getElementById('offline-fill');
+      if (!bar || !text || !fill) return;
+      var finished = false;
+      var DONE = 'تم حفظ التعديلة بنجاح — يمكنك فصل الإنترنت وتفعيل الهين أوفلاين في أي وقت';
+      function show(msg, pct) {
+        bar.style.display = '';
+        text.textContent = msg;
+        if (typeof pct === 'number') fill.style.width = pct + '%';
+      }
+      function done() { finished = true; show(DONE, 100); }
+      ac.addEventListener('checking', function () { if (!finished) show('جاري حفظ التعديلة أوفلاين...', 0); });
+      ac.addEventListener('downloading', function () { show('جاري حفظ التعديلة أوفلاين...', 0); });
+      ac.addEventListener('progress', function (e) {
+        var p = e && e.total > 0 ? Math.round(100 * e.loaded / e.total) : 0;
+        show('جاري حفظ التعديلة أوفلاين... ' + p + '%', p);
+      });
+      ac.addEventListener('cached', done);
+      ac.addEventListener('noupdate', done);
+      ac.addEventListener('updateready', function () { try { ac.swapCache(); } catch (e) {} done(); });
+      ac.addEventListener('error', function () {
+        if (!finished) show('تعذّر حفظ التعديلة أوفلاين — أكمل التحميل على اتصال مستقر ثم أعد فتح الصفحة');
+      });
+      if (ac.status === 1 || ac.status === 4) done(); // IDLE / UPDATEREADY: already cached
+    })();
+    </script>
+    <script src="../src/combined.js?v=56" defer></script>
   </body>
 </html>
 
