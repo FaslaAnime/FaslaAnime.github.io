@@ -221,8 +221,10 @@ const arw = {
         // The fast path may start smaller to avoid the PS4 "not enough free system
         // memory" prompt. If the groom misses with a reduced spray, retry once at
         // 2 MiB (safer than 4 MiB on 14.02) before surfacing the failure.
-        const retry_len = (typeof globalThis.WOBKOT_SPRAY_LEN === 'number' && globalThis.WOBKOT_SPRAY_LEN < 0x200000)
-          ? 0x200000 : 0x400000;
+        // DiamondX: never retry above 2 MiB. Each extra MiB is another
+        // ArrayBuffer alive during the retry, and 4 MiB is what pushes the
+        // browser into the "not enough free system memory" dialog on 14.02.
+        const retry_len = 0x200000;
         logger.warn(`fakeobj failed (${err.message}); retrying once with ${retry_len >> 20} MiB spray`);
         // Free the failed attempt first so the retry does not allocate on top
         // of the retained spray (that peak is what pops the memory dialog).
