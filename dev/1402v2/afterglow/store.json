@@ -64,19 +64,19 @@
       "name": "Apollo Save Tool",
       "url": "https://pkg-zone.com/download/ps4/APOL00004/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "نسخ احتياطي ونقل وتعديل ملفات الحفظ بين الأجهزة"
     },
     {
       "name": "Avatar Changer",
       "url": "https://pkg-zone.com/download/ps4/LAPY20015/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "تغيير صورة الحساب"
     },
     {
       "name": "BetterWifi",
       "url": "https://pkg-zone.com/download/ps4/WIFI00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "تحسين إعدادات الواي فاي"
     },
     {
       "name": "Brew",
@@ -100,13 +100,13 @@
       "name": "File Manager for PS4™",
       "url": "https://pkg-zone.com/download/ps4/NPXX33382/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مدير ملفات خفيف"
     },
     {
       "name": "FPKGi",
       "url": "https://pkg-zone.com/download/ps4/PKGI13337/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "نسخة مطوّرة من PKGi"
     },
     {
       "name": "GameBaTo",
@@ -124,7 +124,7 @@
       "name": "Itemzflow Game Manager",
       "url": "https://pkg-zone.com/download/ps4/ITEM00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مدير ألعاب وحزم: تثبيت وتشغيل وإدارة التطبيقات"
     },
     {
       "name": "KraaiRecon",
@@ -154,7 +154,7 @@
       "name": "MediaPlayer PS4",
       "url": "https://pkg-zone.com/download/ps4/NPXX51363/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مشغّل وسائط للصوت والفيديو"
     },
     {
       "name": "NoBD Toolkit",
@@ -220,55 +220,55 @@
       "name": "Payload Loader",
       "url": "https://pkg-zone.com/download/ps4/FLTZ00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "تشغيل ملفات البايلود وإدارتها"
     },
     {
       "name": "PKGi",
       "url": "https://pkg-zone.com/download/ps4/PKGI00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "متصفح حزم للتثبيت المباشر"
     },
     {
       "name": "plugins manager",
       "url": "https://pkg-zone.com/download/ps4/PLUG00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "تشغيل وإيقاف البلاجنات المحمّلة"
     },
     {
       "name": "PS4 App Lock",
       "url": "https://pkg-zone.com/download/ps4/LAPY20004/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "قفل التطبيقات بكلمة سر"
     },
     {
       "name": "PS4 BlackFiles",
       "url": "https://pkg-zone.com/download/ps4/RUSO02026/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "الوصول لملفات النظام المخفية"
     },
     {
       "name": "PS4 Cheats Manager",
       "url": "https://pkg-zone.com/download/ps4/CHTM00777/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "إدارة أكواد الغش للعبة العاملة حاليًا"
     },
     {
       "name": "PS4 Controller Homebrew",
       "url": "https://pkg-zone.com/download/ps4/NPXX51364/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "اختبار وإعداد يد التحكم"
     },
     {
       "name": "PS4 FTP Client",
       "url": "https://pkg-zone.com/download/ps4/FTPC00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "عميل FTP ينقل الملفات بين الجهاز والحاسوب"
     },
     {
       "name": "PS4 HDD Tools",
       "url": "https://pkg-zone.com/download/ps4/BREW00089/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "أدوات القرص الصلب والنسخ الاحتياطي"
     },
     {
       "name": "PS4 Kernel BTTF",
@@ -280,67 +280,67 @@
       "name": "PS4 Player",
       "url": "https://pkg-zone.com/download/ps4/LAPY20002/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مشغّل وسائط"
     },
     {
       "name": "PS4 Player 3D",
       "url": "https://pkg-zone.com/download/ps4/LAPY20014/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مشغّل وسائط ثلاثي الأبعاد"
     },
     {
       "name": "PS4 PluginX",
       "url": "https://pkg-zone.com/download/ps4/XDPX20006/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "تشغيل وإدارة بلاجنات PRX"
     },
     {
       "name": "PS4 SMB Client",
       "url": "https://pkg-zone.com/download/ps4/SMBC00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "تصفح ونسخ الملفات من مشاركات SMB على الشبكة"
     },
     {
       "name": "PS4 Temperature",
       "url": "https://pkg-zone.com/download/ps4/LAPY20006/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "عرض حرارة المعالج والجهاز"
     },
     {
       "name": "PS4 Tools",
       "url": "https://pkg-zone.com/download/ps4/XDPX20004/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مجموعة أدوات نظام متقدمة في تطبيق واحد"
     },
     {
       "name": "PS4 TOOLSET",
       "url": "https://pkg-zone.com/download/ps4/SAAT29385/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "حزمة أدوات وصيانة للسوني 4"
     },
     {
       "name": "PS4 WebDAV Client",
       "url": "https://pkg-zone.com/download/ps4/WDVC00001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "الوصول إلى ملفاتك عبر WebDAV"
     },
     {
       "name": "PS4-Xplorer",
       "url": "https://pkg-zone.com/download/ps4/LAPY20001/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مدير ملفات كامل: تصفح ونسخ وحذف الملفات من الجهاز والفلاشات"
     },
     {
       "name": "PS4-Xplorer 2.0",
       "url": "https://pkg-zone.com/download/ps4/LAPY20009/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "مدير ملفات كامل — النسخة 2.0 المطوّرة"
     },
     {
       "name": "PS4Upload Play PS4",
       "url": "https://pkg-zone.com/download/ps4/FAKE99264/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "رفع الملفات من الجهاز"
     },
     {
       "name": "PS4Vibe",
@@ -364,7 +364,7 @@
       "name": "Remote PKG installer",
       "url": "https://pkg-zone.com/download/ps4/FLTZ00003/latest",
       "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "description": "إرسال الحزم من الحاسوب وتثبيتها على الجهاز"
     },
     {
       "name": "ReSys - Hybrid Installer",
@@ -580,25 +580,25 @@
       "name": "Apple TV",
       "url": "https://pkg-zone.com/download/ps4/CUSA24386/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق Apple TV"
     },
     {
       "name": "Crunchyroll",
       "url": "https://pkg-zone.com/download/ps4/CUSA02644/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق الأنمي Crunchyroll"
     },
     {
       "name": "ESPN",
       "url": "https://pkg-zone.com/download/ps4/CUSA05214/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق ESPN الرياضي"
     },
     {
       "name": "Hulu",
       "url": "https://pkg-zone.com/download/ps4/CUSA00131/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق Hulu"
     },
     {
       "name": "HYPNOTIC",
@@ -616,13 +616,13 @@
       "name": "Netflix",
       "url": "https://pkg-zone.com/download/ps4/CUSA00127/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق نتفليكس"
     },
     {
       "name": "Paramount+",
       "url": "https://pkg-zone.com/download/ps4/CUSA05365/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق Paramount+"
     },
     {
       "name": "Playfin",
@@ -640,13 +640,13 @@
       "name": "Plex",
       "url": "https://pkg-zone.com/download/ps4/CUSA01850/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "مشغّل مكتبة Plex"
     },
     {
       "name": "Pluto TV",
       "url": "https://pkg-zone.com/download/ps4/CUSA04688/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "قنوات Pluto TV المجانية"
     },
     {
       "name": "PS4 Media Player",
@@ -658,7 +658,7 @@
       "name": "Twitch",
       "url": "https://pkg-zone.com/download/ps4/CUSA03285/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق تويتش للبث المباشر"
     },
     {
       "name": "V7 Player Lite | Stremio, IPTV & 4K",
@@ -676,13 +676,13 @@
       "name": "Youtube",
       "url": "https://pkg-zone.com/download/ps4/CUSA01116/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "تطبيق يوتيوب للسوني 4"
     },
     {
       "name": "YouTube TV",
       "url": "https://pkg-zone.com/download/ps4/CUSA18680/latest",
       "kind": "tool",
-      "description": "تطبيق وسائط وترفيه"
+      "description": "يوتيوب بواجهة التلفاز"
     },
     {
       "name": "Chip 8",
@@ -712,13 +712,13 @@
       "name": "Mednafen",
       "url": "https://pkg-zone.com/download/ps4/MEDN00001/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي أجهزة قديمة متعدد الأنظمة"
     },
     {
       "name": "mGBA",
       "url": "https://pkg-zone.com/download/ps4/ZZZZ00002/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي Game Boy Advance"
     },
     {
       "name": "Orbis MSX",
@@ -736,19 +736,19 @@
       "name": "pGEN - Portable Genesis Plus GX",
       "url": "https://pkg-zone.com/download/ps4/PGEN00001/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي Sega Genesis"
     },
     {
       "name": "pNES - Portable Nestopia",
       "url": "https://pkg-zone.com/download/ps4/PNES00001/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي Nintendo (NES)"
     },
     {
       "name": "Portable Final Burn Neo",
       "url": "https://pkg-zone.com/download/ps4/PFBN00001/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي ألعاب الأركيد"
     },
     {
       "name": "PS4 P-8 / Pico8",
@@ -760,7 +760,7 @@
       "name": "PS4-GBEmu",
       "url": "https://pkg-zone.com/download/ps4/NPXX51385/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي Game Boy"
     },
     {
       "name": "ps4Gearsystem",
@@ -778,7 +778,7 @@
       "name": "pSNES - Portable Snes9x",
       "url": "https://pkg-zone.com/download/ps4/PSNE00001/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي Super Nintendo"
     },
     {
       "name": "Reicast Beta 2",
@@ -826,7 +826,7 @@
       "name": "Unofficial RetroArch",
       "url": "https://pkg-zone.com/download/ps4/SSNE10000/latest",
       "kind": "tool",
-      "description": "محاكي أجهزة قديمة على السوني 4"
+      "description": "محاكي متعدد الأنظمة بواجهة RetroArch"
     },
     {
       "name": "Yabause (Saturn)",
@@ -838,7 +838,7 @@
       "name": "RetroArch Core Installer",
       "url": "https://pkg-zone.com/download/ps4/SSNE20000/latest",
       "kind": "tool",
-      "description": "إضافات لماكينات المحاكاة"
+      "description": "تثبيت نوى إضافية لماكينة RetroArch"
     },
     {
       "name": "WebRTE",
