@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "name": "عداد الإطارات (FPS)",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/fps.prx",
+      "kind": "plugin",
+      "description": "يعرض عدد الإطارات في الثانية على الشاشة أثناء اللعب"
+    },
+    {
+      "name": "مشغّل إضافات Mono",
+      "url": "https://faslaanime.github.io/dev/1402/plugins/plugin_mono.prx",
+      "kind": "plugin",
+      "description": "الأساس الذي يشغّل إضافات Mono داخل واجهة الجهاز — ثبّته الأول"
+    }
+  ]
+}
