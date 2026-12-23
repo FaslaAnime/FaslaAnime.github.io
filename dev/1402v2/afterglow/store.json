@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "name": "PS4 Xplorer",
+      "url": "https://archive.org/download/0022-lapy-20001-ps-4-xplorer/PS4/0022%20LAPY20001%20PS4%20XPLORER.pkg",
+      "kind": "tool",
+      "description": "مدير ملفات كامل للسوني 4 — تصفح ونسخ وحذف الملفات من الجهاز والفلاشات — تُثبّت كتطبيق"
+    },
+    {
       "name": "أداة Apollo للحفظ",
       "url": "https://github.com/bucanero/apollo-ps4/releases/download/v2.4.0/IV0000-APOL00004_00-APOLLO0000000PS4.pkg",
       "kind": "tool",
