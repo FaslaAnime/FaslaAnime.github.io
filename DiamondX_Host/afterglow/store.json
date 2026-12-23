@@ -105,14 +105,14 @@
     {
       "name": "FPKGi",
       "url": "https://pkg-zone.com/download/ps4/PKGI13337/latest",
-      "kind": "tool",
-      "description": "نسخة مطوّرة من PKGi"
+      "kind": "library",
+      "description": "مكتبة تحميل ألعاب — نسخة مطوّرة من PKGi"
     },
     {
       "name": "GameBaTo",
       "url": "https://pkg-zone.com/download/ps4/GBTX00000/latest",
-      "kind": "tool",
-      "description": "أداة مساعدة للسوني 4 — تُثبّت كتطبيق"
+      "kind": "library",
+      "description": "مكتبة تحميل ألعاب وتطبيقات للسوني 4"
     },
     {
       "name": "Icon Mask",
@@ -225,8 +225,8 @@
     {
       "name": "PKGi",
       "url": "https://pkg-zone.com/download/ps4/PKGI00001/latest",
-      "kind": "tool",
-      "description": "متصفح حزم للتثبيت المباشر"
+      "kind": "library",
+      "description": "مكتبة تحميل ألعاب وتطبيقات مباشرة على الجهاز"
     },
     {
       "name": "plugins manager",
@@ -423,8 +423,8 @@
     {
       "name": "Cyrene Launcher",
       "url": "https://pkg-zone.com/download/ps4/OJDK00003/latest",
-      "kind": "tool",
-      "description": "برنامج هومبريو كامل للسوني 4"
+      "kind": "library",
+      "description": "مكتبة هومبريو: تصفح ونزّل الألعاب والأدوات"
     },
     {
       "name": "DS4Health",
@@ -435,8 +435,8 @@
     {
       "name": "Homebrew Mania -- Initial Public Beta",
       "url": "https://pkg-zone.com/download/ps4/RHYM00211/latest",
-      "kind": "tool",
-      "description": "برنامج هومبريو كامل للسوني 4"
+      "kind": "library",
+      "description": "مكتبة هومبريو ضخمة للألعاب والأدوات"
     },
     {
       "name": "Hyper Neiva",
@@ -525,8 +525,8 @@
     {
       "name": "PSBox Cloud Gaming",
       "url": "https://pkg-zone.com/download/ps4/PSBX00001/latest",
-      "kind": "tool",
-      "description": "برنامج هومبريو كامل للسوني 4"
+      "kind": "library",
+      "description": "مكتبة ألعاب سحابية (Xbox Cloud) على السوني 4"
     },
     {
       "name": "PSCordia",
@@ -537,8 +537,8 @@
     {
       "name": "Roberix launcher",
       "url": "https://pkg-zone.com/download/ps4/RBXL00001/latest",
-      "kind": "tool",
-      "description": "برنامج هومبريو كامل للسوني 4"
+      "kind": "library",
+      "description": "مكتبة ومتجر هومبريو للألعاب والإضافات"
     },
     {
       "name": "Scratch Everywhere!",
@@ -567,8 +567,8 @@
     {
       "name": "TpsLauncher",
       "url": "https://pkg-zone.com/download/ps4/TPSL00001/latest",
-      "kind": "tool",
-      "description": "برنامج هومبريو كامل للسوني 4"
+      "kind": "library",
+      "description": "مكتبة ومتجر هومبريو: تصفح ونزّل التطبيقات والألعاب"
     },
     {
       "name": "ADN",
