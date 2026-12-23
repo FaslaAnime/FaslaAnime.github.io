@@ -85,8 +85,8 @@ python -m http.server 8000
 
 ## النشر
 
-منشور على GitHub Pages: `https://zed-hack.github.io/`
-وصفحة المحرك: `https://zed-hack.github.io/jb/index.html`
+منشور على GitHub Pages: `https://zed-hack.github.io/Zed/`
+وصفحة المحرك: `https://zed-hack.github.io/Zed/jb/index.html`
 
 
 ## الحقوق والترخيص

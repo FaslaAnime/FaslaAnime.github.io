@@ -2,61 +2,61 @@
   "items": [
     {
       "name": "مشغّل إضافات Mono",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/plugin_mono.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/plugin_mono.prx",
       "kind": "plugin",
       "description": "الأساس الذي يشغّل إضافات Mono داخل واجهة الجهاز — ثبّته الأول"
     },
     {
       "name": "عداد الإطارات (FPS)",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/fps.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/fps.prx",
       "kind": "plugin",
       "description": "يعرض عدد الإطارات في الثانية على الشاشة أثناء اللعب"
     },
     {
       "name": "إضافة AFR الرسمية",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/afr.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/afr.prx",
       "kind": "plugin",
       "description": "بلاجن GoldHEN الرسمي لتعديل معدل الإطارات في الألعاب"
     },
     {
       "name": "تبديل الأزرار (Button Swap)",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/button_swap.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/button_swap.prx",
       "kind": "plugin",
       "description": "يبدّل زرّي X و O لتناسب التحكم الياباني أو الأمريكي"
     },
     {
       "name": "إزالة قفل الإطارات (FlipRate)",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/fliprate_remover.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/fliprate_remover.prx",
       "kind": "plugin",
       "description": "يزيل قفل الـ FlipRate الذي يحدّ الإطارات في بعض الألعاب"
     },
     {
       "name": "فرض دقة 1080p",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/force_1080p_display.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/force_1080p_display.prx",
       "kind": "plugin",
       "description": "يجبر الجهاز على إخراج الشاشة بدقة 1080p كاملة"
     },
     {
       "name": "فرض حد 30 إطارًا",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/force_30_fps.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/force_30_fps.prx",
       "kind": "plugin",
       "description": "يحدّ معدل الإطارات بـ 30 إطارًا لثبات أعلى في بعض الحالات"
     },
     {
       "name": "باتشات الألعاب (Game Patch)",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/game_patch.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/game_patch.prx",
       "kind": "plugin",
       "description": "يطبّق ملفات باتش الألعاب المخزنة على الجهاز تلقائيًا"
     },
     {
       "name": "مساعد يد التحكم",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/gamepad_helper.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/gamepad_helper.prx",
       "kind": "plugin",
       "description": "خيارات مساعدة إضافية ليد تحكم السوني أثناء اللعب"
     },
     {
       "name": "إزالة علامة المشاركة",
-      "url": "https://zed-hack.github.io/dev/1402/plugins/no_share_watermark.prx",
+      "url": "https://zed-hack.github.io/Zed/dev/1402/plugins/no_share_watermark.prx",
       "kind": "plugin",
       "description": "يلغي العلامة المائية من لقطات الشاشة عند المشاركة"
     },
