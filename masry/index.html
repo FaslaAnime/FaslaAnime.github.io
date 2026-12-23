@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصري / Masry — تفعيل التهكير</title>
+<meta name="description" content="مصري (Masry): صفحة تفعيل السوني 4 المنفصلة، بمحرك wobkot الجديد.">
+<meta name="theme-color" content="#14120f">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="stylesheet" href="dev.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../">مصري <span class="brand-latin">Masry</span></a>
+  <span class="toplink">منفصلة عن الصفحة الرئيسية</span>
+</header>
+
+<main class="column">
+
+  <section class="hero">
+    <h1>فعّل التهكير من متصفح السوني</h1>
+    <p class="lead">الصفحة دي منفصلة عن الرئيسية، والمحرك اللي بيشتغل منها هو <b>wobkot</b> الجديد. بيكشف نسخة جهازك ويختار السلسلة المناسبة بنفسه.</p>
+    <p class="status">
+      <span id="devDevice">…</span>
+      <span class="dot">·</span>
+      <span>النسخة <b id="devFw" dir="ltr">…</b></span>
+      <span class="dot">·</span>
+      <b id="devState">…</b>
+    </p>
+    <div class="actions">
+      <a class="btn" id="startBtn" href="../">افتح wobkot</a>
+    </div>
+    <p class="hint">لو ظهرت رسالة ذاكرة من المتصفح اضغط <b>OK</b> واستنى. مفيش تحميل مسبق للحمولة قبل نجاح الثغرة.</p>
+  </section>
+
+  <section class="block">
+    <h2>النسخ المدعومة</h2>
+    <p class="intro">wobkot بيغطي إصدارات السوني 4 دي، والكشف بيتم تلقائيًا. لو نسختك مش هنا متفعّلش التهكير.</p>
+    <div class="rows">
+      <p class="note" dir="ltr">9.00 · 9.03 · 10.00 · 11.00 · 11.02 · 12.00 · 13.00 · 14.00 · 14.02</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>قبل ما تبدأ</h2>
+    <dl class="notes">
+      <div><dt>المتصفح</dt><dd>اقفل التبويبات التانية، وامسح الكاش مرة واحدة، وضيف الرابط للمفضلة.</dd></div>
+      <div><dt>علامة النجاح</dt><dd>إشعار التعديلة على شاشة السوني وظهور صندوق الأدوات. رسالة الصفحة لوحدها مش دليل.</dd></div>
+      <div><dt>بعد الريستارت</dt><dd>التعديلة بتشتغل في الرام وبتختفي مع كل إعادة تشغيل. ارجع للصفحة وكرر التفعيل.</dd></div>
+      <div><dt>رسالة الذاكرة</dt><dd>لو المتصفح اشتكى من الذاكرة: اضغط OK واستنى الريلواد، أو افتح الصفحة الرئيسية ببروفايل أخف (?mem=2).</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>مصري / Masry · صفحة منفصلة · المحرك wobkot.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var ua = navigator.userAgent || "";
+  var match = ua.match(/PlayStation 4[ \/]([\d.]+)/i);
+  var device = document.getElementById("devDevice");
+  var fw = document.getElementById("devFw");
+  var state = document.getElementById("devState");
+
+  if (match) {
+    device.textContent = "PlayStation 4";
+    fw.textContent = match[1];
+    state.textContent = "افتح wobkot عشان يبدأ";
+  } else {
+    device.textContent = "مش سوني 4";
+    fw.textContent = "?";
+    state.textContent = "افتح الصفحة من متصفح الجهاز";
+  }
+})();
+</script>
+
+</body>
+</html>
