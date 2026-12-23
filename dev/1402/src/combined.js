@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '90';
+  const BUILD = '91';
 
   const state = {
     busy: false,

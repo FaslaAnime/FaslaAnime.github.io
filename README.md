@@ -85,8 +85,8 @@ python -m http.server 8000
 
 ## النشر
 
-منشور على GitHub Pages: `https://faslaanime.github.io/`
-وصفحة المحرك: `https://faslaanime.github.io/jb/index.html`
+منشور على GitHub Pages: `https://zed.github.io/`
+وصفحة المحرك: `https://zed.github.io/jb/index.html`
 
 
 ## الحقوق والترخيص
