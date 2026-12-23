@@ -1,17 +1,17 @@
 CACHE MANIFEST
 # DiamondX HEN 14.02 package
-# 2026-12-23T07:20:58Z
+# 2026-12-23T07:37:53Z
 
 ../index.html #7822ce3f597ea023056372a550fe1d38
-combined.html #661340eb30189c18c9eb02f7f266831d
-../src/combined.js?v=92 #b02a8497cfe2571683bfafe0158e7aba
-../src/logger.js?v=78 #13750d57a0592f418aa4a7e28584ad84
-../src/strategy.js?v=78 #d0dffd2864959b70d4a8fa0fdc3a52da
-../src/misc.js?v=78 #2b35c0248094d6c6a060d8c741310a19
-../src/ps4/impl.js?v=78 #5efdd751da2b2a2671a37fe5f3b67f6f
-../src/userland.js?v=78 #d962e0bbc6fe742dafc3da5046015945
-../src/afterglow_host.js?v=78 #91c2cc93bf7b790d4bc1703492e01c39
-../src/afterglow_bridge.js?v=78 #0863c89fe1981b2237518c92e17d752c
+combined.html #be7d551d13a076b9502b0e856ba4123e
+../src/combined.js?v=93 #d9832fa2697aa77c8e203671873af2e0
+../src/logger.js?v=79 #13750d57a0592f418aa4a7e28584ad84
+../src/strategy.js?v=79 #d0dffd2864959b70d4a8fa0fdc3a52da
+../src/misc.js?v=79 #2b35c0248094d6c6a060d8c741310a19
+../src/ps4/impl.js?v=79 #5efdd751da2b2a2671a37fe5f3b67f6f
+../src/userland.js?v=79 #d962e0bbc6fe742dafc3da5046015945
+../src/afterglow_host.js?v=79 #91c2cc93bf7b790d4bc1703492e01c39
+../src/afterglow_bridge.js?v=79 #0863c89fe1981b2237518c92e17d752c
 ../src/afterglow_fast.js #6e8a5a11e06237d93a9e6cd7b02b2505
 ps4_offsets.js #e4f080b4054447b53920851d86d7d511
 int64.js #fabcdebec6b672d62466956560875210
@@ -19,7 +19,7 @@ int64.js #fabcdebec6b672d62466956560875210
 icon.png #5b367fb3b705a1ab7999e98ed5102970
 ../src/lapse.js #430546c230cfda3367fac6115d571e8c
 ../src/kernel.js #ff9c12dcd943b76dbc25167d18d0ab9a
-diamondx_hen.bin #710d5d3cc9dc2c5fb9f5c357ed14255d
+diamondx_hen.bin #18e749a0c048eccccff5c294bdb333d7
 goldhen.bin #a2ca1856965f3ebb6faca95c2cd79ca5
 hen.bin #e7df7fb94e58a1b4a4a5e7dda4f190e1
 patchset-1200.bin #037854ee951f05d1986ce65240d5e426
