@@ -1,0 +1,29 @@
+14.04 host mirror (op1404)
+=========================
+
+Source project : lf-za1/op1  (https://github.com/lf-za1/op1)
+                 PS4 13.XX - 14.04 all-in-one host; 14.04 runs the afunix
+                 chain (js/chain_afunix.js + js/stages/).
+Permission     : the site owner asked the author on Discord and the author
+                 allowed mirroring here, saying the project is open source.
+
+DiamondX changes on top of the mirror
+-------------------------------------
+* index.html          : third picker button "DiamondX", shown only on
+                        firmware 14.04 (GoldHEN stays the focused default).
+* load.html           : accepts ?payload=diamondx.
+* js/chain_afunix.js  : payloadKind "diamondx" when selected.
+* js/stages/02_hen_def.js : H4 loader gains a "diamondx" profile loading
+                        bin/diamondx.bin at entry 0 with its own allowlist
+                        gates (bytes/chunks/sum/_start stub). The loader
+                        already launches at the mapping base with a null
+                        argument, which is exactly what the DiamondX
+                        payload stub (_start(void)) expects.
+* bin/diamondx.bin    : the DiamondX HEN payload (payload.bin), refreshed
+                        by tools/publish_site.py, which also regenerates
+                        the bytes/chunks/sum of the diamondx profile above
+                        so the allowlist always matches the shipped blob.
+* cache.appcache      : rev 5 + diamondx entries.
+
+GoldHEN and HEN paths are unchanged. DiamondX on 14.04 is experimental and
+has not been run on 14.04 hardware yet (developed/tested host is 14.02).
